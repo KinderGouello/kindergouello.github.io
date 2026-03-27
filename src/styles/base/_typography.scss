@@ -1,0 +1,45 @@
+@use "../variables" as *;
+
+// Font faces will be loaded from Google Fonts or local files
+
+// Headings
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+}
+
+h1 { font-size: $text-6xl; }
+h2 { font-size: $text-4xl; }
+h3 { font-size: $text-3xl; }
+h4 { font-size: $text-2xl; }
+h5 { font-size: $text-xl; }
+h6 { font-size: $text-lg; }
+
+// Body text
+p {
+  margin-bottom: 1em;
+}
+
+// Links
+a {
+  color: $color-accent;
+  text-decoration: none;
+  transition: color $duration-fast $ease-smooth;
+
+  &:hover {
+    color: $color-accent-light;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+// Code
+code {
+  font-family: $font-mono;
+  font-size: 0.9em;
+}
