@@ -1,0 +1,96 @@
+---
+import { getLanguageFromUrl } from '@utils/i18n';
+import LanguageSwitcher from '@components/i18n/LanguageSwitcher.astro';
+
+const lang = getLanguageFromUrl(Astro.url);
+const currentPath = Astro.url.pathname;
+---
+
+<header class="header">
+  <div class="header-container">
+    <a href={`/${lang}/`} class="brand">
+      <span class="brand-text">Gouello Consulting</span>
+    </a>
+    
+    <nav class="nav">
+      <a href={`/${lang}/`} class:list={['nav-link', { active: currentPath === `/${lang}/` }]}>
+        {lang === 'en' ? 'Home' : 'Accueil'}
+      </a>
+      <a href={`/${lang}/blog/`} class:list={['nav-link', { active: currentPath.startsWith(`/${lang}/blog`) }]}>
+        Blog
+      </a>
+      <LanguageSwitcher />
+    </nav>
+  </div>
+</header>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+  
+  .header {
+    position: sticky;
+    top: 0;
+    background-color: rgba($color-bg-primary, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid $color-surface;
+    z-index: 100;
+  }
+  
+  .header-container {
+    max-width: $max-width-wide;
+    margin: 0 auto;
+    padding: $space-4 $margin-page;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .brand {
+    text-decoration: none;
+    color: $color-text-primary;
+    font-family: $font-display;
+    font-size: $text-xl;
+    font-weight: 600;
+    transition: color $duration-fast $ease-smooth;
+    
+    &:hover {
+      color: $color-accent;
+    }
+  }
+  
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: $space-6;
+  }
+  
+  .nav-link {
+    color: $color-text-secondary;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color $duration-fast $ease-smooth;
+    position: relative;
+    
+    &:hover {
+      color: $color-text-primary;
+    }
+    
+    &.active {
+      color: $color-accent;
+    }
+  }
+  
+  @media (max-width: $bp-tablet) {
+    .header-container {
+      padding: $space-3 $space-4;
+    }
+    
+    .nav {
+      gap: $space-4;
+    }
+    
+    .brand-text {
+      font-size: $text-lg;
+    }
+  }
+</style>

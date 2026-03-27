@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import ArticleCard from '@components/blog/ArticleCard.astro';
+
+const posts = (await getCollection('blog', ({ data }) => {
+  return data.lang === 'en' && !data.draft;
+})).sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+
+const title = "Blog | Gouello Consulting";
+const description = "Insights on software engineering, leadership, and consulting from Rémy Gouello.";
+---
+
+<BaseLayout title={title} description={description}>
+  <Header />
+  <main class="blog-listing">
+    <div class="blog-container">
+      <header class="blog-header">
+        <h1 class="blog-title">Blog</h1>
+        <p class="blog-description">
+          Insights on software engineering, technical leadership, and consulting.
+        </p>
+      </header>
+      
+      <div class="articles-grid">
+        {posts.length > 0 ? (
+          posts.map((post) => (
+            <ArticleCard
+              title={post.data.title}
+              description={post.data.description}
+              category={post.data.category}
+              publishDate={post.data.publishDate}
+              slug={post.slug}
+              lang="en"
+              featured={post.data.featured}
+            />
+          ))
+        ) : (
+          <p class="no-posts">No blog posts yet. Check back soon!</p>
+        )}
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+  
+  .blog-listing {
+    padding: $space-12 $margin-page;
+    min-height: 60vh;
+  }
+  
+  .blog-container {
+    max-width: $max-width-content;
+    margin: 0 auto;
+  }
+  
+  .blog-header {
+    text-align: center;
+    margin-bottom: $space-12;
+  }
+  
+  .blog-title {
+    font-family: $font-display;
+    font-size: $text-6xl;
+    margin-bottom: $space-4;
+    color: $color-text-primary;
+  }
+  
+  .blog-description {
+    font-size: $text-xl;
+    color: $color-text-secondary;
+    max-width: 50ch;
+    margin: 0 auto;
+  }
+  
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: $space-6;
+  }
+  
+  .no-posts {
+    text-align: center;
+    color: $color-text-secondary;
+    font-size: $text-lg;
+    padding: $space-12;
+  }
+  
+  @media (max-width: $bp-tablet) {
+    .blog-listing {
+      padding: $space-8 $space-4;
+    }
+    
+    .blog-title {
+      font-size: $text-4xl;
+    }
+    
+    .articles-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

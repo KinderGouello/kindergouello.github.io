@@ -1,0 +1,87 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+---
+
+<BaseLayout 
+  title="404 - Page Not Found | Gouello Consulting" 
+  description="The page you're looking for doesn't exist."
+>
+  <Header />
+  <main class="error-page">
+    <div class="error-container">
+      <h1 class="error-title">404</h1>
+      <p class="error-message">Page not found</p>
+      <p class="error-description">
+        The page you're looking for doesn't exist or has been moved.
+      </p>
+      <div class="error-links">
+        <a href="/en/" class="error-link">Go to English homepage</a>
+        <a href="/fr/" class="error-link">Aller à la page d'accueil française</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+  
+  .error-page {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space-12 $margin-page;
+  }
+  
+  .error-container {
+    text-align: center;
+    max-width: 600px;
+  }
+  
+  .error-title {
+    font-family: $font-display;
+    font-size: 120px;
+    font-weight: 700;
+    color: $color-accent;
+    margin-bottom: $space-4;
+  }
+  
+  .error-message {
+    font-size: $text-3xl;
+    font-weight: 600;
+    color: $color-text-primary;
+    margin-bottom: $space-3;
+  }
+  
+  .error-description {
+    font-size: $text-lg;
+    color: $color-text-secondary;
+    margin-bottom: $space-8;
+  }
+  
+  .error-links {
+    display: flex;
+    gap: $space-4;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .error-link {
+    display: inline-block;
+    padding: $space-3 $space-6;
+    background-color: $color-accent;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all $duration-base $ease-smooth;
+    
+    &:hover {
+      background-color: $color-accent-light;
+      transform: translateY(-2px);
+    }
+  }
+</style>

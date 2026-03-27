@@ -1,0 +1,50 @@
+---
+import { getLanguageFromUrl, getAlternateLanguage, translatePath } from '@utils/i18n';
+
+const currentLang = getLanguageFromUrl(Astro.url);
+const alternateLang = getAlternateLanguage(currentLang);
+const alternatePath = translatePath(Astro.url.pathname, alternateLang);
+
+const labels = {
+  en: { current: "EN", alternate: "FR" },
+  fr: { current: "FR", alternate: "EN" }
+};
+---
+
+<div class="language-switcher">
+  <span class="current-lang">{labels[currentLang].current}</span>
+  <span class="separator">/</span>
+  <a href={alternatePath} class="alternate-lang">
+    {labels[currentLang].alternate}
+  </a>
+</div>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+  
+  .language-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: $text-sm;
+    font-weight: 500;
+  }
+  
+  .current-lang {
+    color: $color-text-primary;
+  }
+  
+  .separator {
+    color: $color-text-tertiary;
+  }
+  
+  .alternate-lang {
+    color: $color-text-secondary;
+    text-decoration: none;
+    transition: color $duration-fast $ease-smooth;
+    
+    &:hover {
+      color: $color-accent;
+    }
+  }
+</style>

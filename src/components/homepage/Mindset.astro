@@ -1,0 +1,79 @@
+---
+interface Props {
+  principles: string[];
+}
+
+const { principles } = Astro.props;
+---
+
+<section class="mindset animate-on-scroll">
+  <div class="mindset-container">
+    <h2 class="section-title">Mindset</h2>
+    <div class="principles stagger-parent">
+      {principles.map((principle) => (
+        <blockquote class="principle stagger-item">
+          <p>{principle}</p>
+        </blockquote>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+  
+  .mindset {
+    padding: $space-16 $margin-page;
+    background-color: $color-bg-secondary;
+  }
+  
+  .mindset-container {
+    max-width: $max-width-content;
+    margin: 0 auto;
+  }
+  
+  .section-title {
+    font-family: $font-display;
+    font-size: $text-5xl;
+    margin-bottom: $space-10;
+    color: $color-text-primary;
+  }
+  
+  .principles {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+  }
+  
+  .principle {
+    padding: $space-8;
+    background-color: $color-bg-primary;
+    border-left: 4px solid $color-accent;
+    border-radius: 4px;
+    margin: 0;
+    
+    p {
+      font-family: $font-display;
+      font-size: clamp($text-xl, 3vw, $text-3xl);
+      font-weight: 500;
+      color: $color-text-primary;
+      line-height: 1.5;
+      margin: 0;
+    }
+  }
+  
+  @media (max-width: $bp-tablet) {
+    .mindset {
+      padding: $space-12 $space-4;
+    }
+    
+    .section-title {
+      font-size: $text-4xl;
+      margin-bottom: $space-8;
+    }
+    
+    .principle {
+      padding: $space-6;
+    }
+  }
+</style>

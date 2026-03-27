@@ -1,0 +1,212 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  publishDate: Date;
+  category: string;
+  tags: string[];
+  lang: 'en' | 'fr';
+}
+
+const { title, description, publishDate, category, tags, lang } = Astro.props;
+
+const formatDate = (date: Date) => {
+  return new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'fr-FR', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  }).format(date);
+};
+
+const fullTitle = `${title} | Gouello Consulting`;
+---
+
+<BaseLayout title={fullTitle} description={description}>
+  <Header />
+  <article class="article">
+    <header class="article-header">
+      <div class="article-meta-top">
+        <span class="category">{category}</span>
+        <time datetime={publishDate.toISOString()}>{formatDate(publishDate)}</time>
+      </div>
+      <h1 class="article-title">{title}</h1>
+      <p class="article-description">{description}</p>
+    </header>
+    
+    <div class="article-content">
+      <slot />
+    </div>
+    
+    {tags.length > 0 && (
+      <footer class="article-footer">
+        <div class="tags">
+          {tags.map(tag => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+      </footer>
+    )}
+  </article>
+  <Footer />
+</BaseLayout>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+  
+  .article {
+    max-width: $max-width-prose;
+    margin: 0 auto;
+    padding: $space-12 $margin-page;
+  }
+  
+  .article-header {
+    margin-bottom: $space-10;
+  }
+  
+  .article-meta-top {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    margin-bottom: $space-4;
+    
+    .category {
+      font-size: $text-sm;
+      font-weight: 600;
+      color: $color-accent;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    time {
+      font-size: $text-sm;
+      color: $color-text-tertiary;
+    }
+  }
+  
+  .article-title {
+    font-family: $font-display;
+    font-size: clamp($text-4xl, 6vw, $text-6xl);
+    line-height: 1.2;
+    margin-bottom: $space-4;
+  }
+  
+  .article-description {
+    font-size: $text-xl;
+    color: $color-text-secondary;
+    line-height: 1.6;
+  }
+  
+  .article-content {
+    font-size: $text-lg;
+    line-height: 1.8;
+    color: $color-text-primary;
+    
+    :global(h2) {
+      font-family: $font-display;
+      font-size: $text-3xl;
+      margin-top: 2em;
+      margin-bottom: 0.75em;
+    }
+    
+    :global(h3) {
+      font-family: $font-display;
+      font-size: $text-2xl;
+      margin-top: 1.5em;
+      margin-bottom: 0.5em;
+    }
+    
+    :global(p) {
+      margin-bottom: 1.5em;
+    }
+    
+    :global(ul), :global(ol) {
+      margin-bottom: 1.5em;
+      padding-left: 1.5em;
+      
+      :global(li) {
+        margin-bottom: 0.5em;
+      }
+    }
+    
+    :global(blockquote) {
+      border-left: 4px solid $color-accent;
+      padding-left: $space-4;
+      margin: $space-6 0;
+      font-style: italic;
+      color: $color-text-secondary;
+    }
+    
+    :global(code) {
+      font-family: $font-mono;
+      font-size: 0.9em;
+      background-color: $color-surface;
+      padding: 0.2em 0.4em;
+      border-radius: 3px;
+    }
+    
+    :global(pre) {
+      background-color: $color-surface;
+      padding: $space-4;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: $space-6 0;
+      
+      :global(code) {
+        background-color: transparent;
+        padding: 0;
+      }
+    }
+    
+    :global(a) {
+      color: $color-accent;
+      text-decoration: underline;
+      text-decoration-color: rgba($color-accent, 0.3);
+      transition: text-decoration-color $duration-fast $ease-smooth;
+      
+      &:hover {
+        text-decoration-color: $color-accent;
+      }
+    }
+    
+    :global(img) {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin: $space-8 0;
+    }
+  }
+  
+  .article-footer {
+    margin-top: $space-12;
+    padding-top: $space-6;
+    border-top: 1px solid $color-surface;
+  }
+  
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+  
+  .tag {
+    font-size: $text-sm;
+    padding: $space-1 $space-3;
+    background-color: $color-surface;
+    color: $color-text-secondary;
+    border-radius: 4px;
+  }
+  
+  @media (max-width: $bp-tablet) {
+    .article {
+      padding: $space-8 $space-4;
+    }
+    
+    .article-content {
+      font-size: $text-base;
+    }
+  }
+</style>

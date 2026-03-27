@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import Hero from '@components/homepage/Hero.astro';
+import TrustBand from '@components/homepage/TrustBand.astro';
+import Capabilities from '@components/homepage/Capabilities.astro';
+import Mindset from '@components/homepage/Mindset.astro';
+import GouellouConsulting from '@components/homepage/GouellouConsulting.astro';
+import { homepage } from '@data/fr/homepage';
+
+const title = "Gouello Consulting | Ingénierie Logicielle Senior & Leadership Technique";
+const description = "Construire des systèmes. Diriger des équipes. Ingénieur logiciel senior, engineering manager, et consultant freelance aidant les équipes à livrer avec qualité.";
+---
+
+<BaseLayout title={title} description={description}>
+  <Header />
+  <main>
+    <Hero {...homepage.hero} />
+    <TrustBand items={homepage.trustBand} />
+    <GouellouConsulting {...homepage.consulting} />
+    <Mindset principles={homepage.mindset} />
+    <Capabilities capabilities={homepage.capabilities} />
+  </main>
+  <Footer />
+  
+  <script>
+    import { setupScrollAnimations } from '@utils/animations';
+    setupScrollAnimations();
+  </script>
+</BaseLayout>

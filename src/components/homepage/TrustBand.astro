@@ -1,0 +1,59 @@
+---
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="trust-band">
+  <div class="trust-band-container stagger-parent">
+    {items.map((item) => (
+      <span class="trust-item stagger-item">{item}</span>
+    ))}
+  </div>
+</section>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+  
+  .trust-band {
+    padding: $space-8 $margin-page;
+    background-color: $color-bg-secondary;
+    border-top: 1px solid $color-surface;
+    border-bottom: 1px solid $color-surface;
+  }
+  
+  .trust-band-container {
+    max-width: $max-width-content;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-4 $space-6;
+  }
+  
+  .trust-item {
+    font-size: $text-base;
+    font-weight: 500;
+    color: $color-text-secondary;
+    padding: $space-2 $space-3;
+    background-color: $color-bg-primary;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  
+  @media (max-width: $bp-tablet) {
+    .trust-band {
+      padding: $space-6 $space-4;
+    }
+    
+    .trust-band-container {
+      gap: $space-2 $space-3;
+    }
+    
+    .trust-item {
+      font-size: $text-sm;
+    }
+  }
+</style>

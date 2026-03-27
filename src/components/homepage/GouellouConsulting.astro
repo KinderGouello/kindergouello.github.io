@@ -1,0 +1,149 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  description: string;
+  services: Array<{
+    title: string;
+    description: string;
+  }>;
+  cta: { text: string; href: string };
+}
+
+const { title, subtitle, description, services, cta } = Astro.props;
+---
+
+<section id="consulting" class="consulting animate-on-scroll">
+  <div class="consulting-container">
+    <div class="consulting-header">
+      <h2 class="section-title">{title}</h2>
+      <p class="subtitle">{subtitle}</p>
+      <p class="description">{description}</p>
+    </div>
+    
+    <div class="services-grid stagger-parent">
+      {services.map((service) => (
+        <div class="service-card stagger-item">
+          <h3 class="service-title">{service.title}</h3>
+          <p class="service-description">{service.description}</p>
+        </div>
+      ))}
+    </div>
+    
+    <div class="consulting-cta">
+      <a href={cta.href} class="cta">{cta.text}</a>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+  
+  .consulting {
+    padding: $space-20 $margin-page;
+  }
+  
+  .consulting-container {
+    max-width: $max-width-content;
+    margin: 0 auto;
+  }
+  
+  .consulting-header {
+    text-align: center;
+    max-width: 60ch;
+    margin: 0 auto $space-12;
+  }
+  
+  .section-title {
+    font-family: $font-display;
+    font-size: $text-6xl;
+    margin-bottom: $space-4;
+    color: $color-text-primary;
+  }
+  
+  .subtitle {
+    font-size: $text-2xl;
+    color: $color-text-secondary;
+    margin-bottom: $space-4;
+  }
+  
+  .description {
+    font-size: $text-lg;
+    color: $color-text-secondary;
+    line-height: 1.7;
+  }
+  
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: $space-6;
+    margin-bottom: $space-10;
+  }
+  
+  .service-card {
+    padding: $space-6;
+    background-color: $color-bg-secondary;
+    border: 1px solid $color-surface;
+    border-radius: 8px;
+    transition: all $duration-base $ease-smooth;
+    
+    &:hover {
+      transform: translateY(-4px);
+      border-color: $color-accent;
+      box-shadow: 0 8px 24px rgba($color-accent, 0.1);
+    }
+  }
+  
+  .service-title {
+    font-family: $font-display;
+    font-size: $text-xl;
+    font-weight: 600;
+    color: $color-text-primary;
+    margin-bottom: $space-2;
+  }
+  
+  .service-description {
+    color: $color-text-secondary;
+    line-height: 1.6;
+  }
+  
+  .consulting-cta {
+    text-align: center;
+  }
+  
+  .cta {
+    display: inline-block;
+    padding: $space-4 $space-8;
+    font-size: $text-lg;
+    font-weight: 600;
+    background-color: $color-accent;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all $duration-base $ease-smooth;
+    
+    &:hover {
+      background-color: $color-accent-light;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba($color-accent, 0.3);
+    }
+  }
+  
+  @media (max-width: $bp-tablet) {
+    .consulting {
+      padding: $space-16 $space-4;
+    }
+    
+    .section-title {
+      font-size: $text-4xl;
+    }
+    
+    .subtitle {
+      font-size: $text-xl;
+    }
+    
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

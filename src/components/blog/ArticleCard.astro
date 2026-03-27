@@ -1,0 +1,102 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  publishDate: Date;
+  slug: string;
+  lang: 'en' | 'fr';
+  featured?: boolean;
+}
+
+const { title, description, category, publishDate, slug, lang, featured } = Astro.props;
+
+const formatDate = (date: Date) => {
+  return new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'fr-FR', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  }).format(date);
+};
+---
+
+<article class="article-card">
+  {featured && <span class="featured-badge">{lang === 'en' ? 'Featured' : 'En vedette'}</span>}
+  <div class="category">{category}</div>
+  <h2 class="article-title">
+    <a href={`/${lang}/blog/${slug}/`}>{title}</a>
+  </h2>
+  <p class="article-description">{description}</p>
+  <time class="article-date" datetime={publishDate.toISOString()}>
+    {formatDate(publishDate)}
+  </time>
+</article>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+  
+  .article-card {
+    position: relative;
+    padding: $space-6;
+    background-color: $color-bg-secondary;
+    border: 1px solid $color-surface;
+    border-radius: 8px;
+    transition: all $duration-base $ease-smooth;
+    
+    &:hover {
+      transform: translateY(-4px);
+      border-color: $color-accent;
+      box-shadow: 0 8px 24px rgba($color-accent, 0.1);
+    }
+  }
+  
+  .featured-badge {
+    position: absolute;
+    top: $space-3;
+    right: $space-3;
+    padding: $space-1 $space-2;
+    background-color: $color-accent;
+    color: white;
+    font-size: $text-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 4px;
+  }
+  
+  .category {
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $color-accent;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: $space-2;
+  }
+  
+  .article-title {
+    font-family: $font-display;
+    font-size: $text-2xl;
+    margin-bottom: $space-3;
+    
+    a {
+      color: $color-text-primary;
+      text-decoration: none;
+      transition: color $duration-fast $ease-smooth;
+      
+      &:hover {
+        color: $color-accent;
+      }
+    }
+  }
+  
+  .article-description {
+    color: $color-text-secondary;
+    line-height: 1.6;
+    margin-bottom: $space-3;
+  }
+  
+  .article-date {
+    font-size: $text-sm;
+    color: $color-text-tertiary;
+  }
+</style>

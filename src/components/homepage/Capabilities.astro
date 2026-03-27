@@ -1,0 +1,92 @@
+---
+interface Props {
+  capabilities: Array<{
+    title: string;
+    description: string;
+  }>;
+}
+
+const { capabilities } = Astro.props;
+---
+
+<section class="capabilities animate-on-scroll">
+  <div class="capabilities-container">
+    <h2 class="section-title">Capabilities</h2>
+    <div class="capabilities-grid stagger-parent">
+      {capabilities.map((capability) => (
+        <div class="capability-card stagger-item">
+          <h3 class="capability-title">{capability.title}</h3>
+          <p class="capability-description">{capability.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+  
+  .capabilities {
+    padding: $space-16 $margin-page;
+  }
+  
+  .capabilities-container {
+    max-width: $max-width-content;
+    margin: 0 auto;
+  }
+  
+  .section-title {
+    font-family: $font-display;
+    font-size: $text-5xl;
+    margin-bottom: $space-10;
+    color: $color-text-primary;
+  }
+  
+  .capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: $space-6;
+  }
+  
+  .capability-card {
+    padding: $space-6;
+    background-color: $color-bg-secondary;
+    border-radius: 8px;
+    border: 1px solid $color-surface;
+    transition: all $duration-base $ease-smooth;
+    
+    &:hover {
+      transform: translateY(-4px);
+      border-color: $color-accent;
+      box-shadow: 0 8px 24px rgba($color-accent, 0.1);
+    }
+  }
+  
+  .capability-title {
+    font-family: $font-display;
+    font-size: $text-2xl;
+    font-weight: 600;
+    color: $color-text-primary;
+    margin-bottom: $space-3;
+  }
+  
+  .capability-description {
+    color: $color-text-secondary;
+    line-height: 1.7;
+  }
+  
+  @media (max-width: $bp-tablet) {
+    .capabilities {
+      padding: $space-12 $space-4;
+    }
+    
+    .section-title {
+      font-size: $text-4xl;
+      margin-bottom: $space-8;
+    }
+    
+    .capabilities-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

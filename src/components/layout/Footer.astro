@@ -1,0 +1,144 @@
+---
+import { getLanguageFromUrl } from '@utils/i18n';
+import LanguageSwitcher from '@components/i18n/LanguageSwitcher.astro';
+
+const lang = getLanguageFromUrl(Astro.url);
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <h3 class="brand-name">Gouello Consulting</h3>
+        <p class="brand-tagline">
+          {lang === 'en' 
+            ? 'Build systems. Lead teams.' 
+            : 'Construire des systèmes. Diriger des équipes.'}
+        </p>
+      </div>
+      
+      <div class="footer-links">
+        <div class="footer-section">
+          <h4>{lang === 'en' ? 'Connect' : 'Connexion'}</h4>
+          <a href="mailto:contact@gouello.com" class="footer-link">Email</a>
+          <a href="https://www.linkedin.com/in/remygouello" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+          <a href="https://github.com/kindergouello" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        </div>
+        
+        <div class="footer-section">
+          <h4>{lang === 'en' ? 'Navigate' : 'Navigation'}</h4>
+          <a href={`/${lang}/`} class="footer-link">{lang === 'en' ? 'Home' : 'Accueil'}</a>
+          <a href={`/${lang}/blog/`} class="footer-link">Blog</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p class="copyright">
+        © {year} Rémy Gouello. {lang === 'en' ? 'All rights reserved.' : 'Tous droits réservés.'}
+      </p>
+      <LanguageSwitcher />
+    </div>
+  </div>
+</footer>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+  
+  .footer {
+    background-color: $color-bg-secondary;
+    border-top: 1px solid $color-surface;
+    margin-top: $space-20;
+  }
+  
+  .footer-container {
+    max-width: $max-width-wide;
+    margin: 0 auto;
+    padding: $space-12 $margin-page $space-6;
+  }
+  
+  .footer-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-8;
+    margin-bottom: $space-8;
+  }
+  
+  .footer-brand {
+    .brand-name {
+      font-family: $font-display;
+      font-size: $text-2xl;
+      margin-bottom: $space-2;
+      color: $color-text-primary;
+    }
+    
+    .brand-tagline {
+      color: $color-text-secondary;
+      font-size: $text-lg;
+    }
+  }
+  
+  .footer-links {
+    display: flex;
+    gap: $space-8;
+    justify-content: flex-end;
+  }
+  
+  .footer-section {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    
+    h4 {
+      font-size: $text-sm;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: $color-text-tertiary;
+      margin-bottom: $space-1;
+    }
+  }
+  
+  .footer-link {
+    color: $color-text-secondary;
+    text-decoration: none;
+    font-size: $text-base;
+    transition: color $duration-fast $ease-smooth;
+    
+    &:hover {
+      color: $color-accent;
+    }
+  }
+  
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: $space-6;
+    border-top: 1px solid $color-mist;
+  }
+  
+  .copyright {
+    color: $color-text-tertiary;
+    font-size: $text-sm;
+  }
+  
+  @media (max-width: $bp-tablet) {
+    .footer-main {
+      grid-template-columns: 1fr;
+      gap: $space-6;
+    }
+    
+    .footer-links {
+      justify-content: flex-start;
+      gap: $space-6;
+    }
+    
+    .footer-bottom {
+      flex-direction: column;
+      gap: $space-4;
+      align-items: flex-start;
+    }
+  }
+</style>
