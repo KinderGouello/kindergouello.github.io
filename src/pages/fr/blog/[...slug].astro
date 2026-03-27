@@ -7,10 +7,14 @@ export async function getStaticPaths() {
     return data.lang === 'fr' && !data.draft;
   });
   
-  return posts.map(post => ({
-    params: { slug: post.slug },
-    props: { post },
-  }));
+  return posts.map(post => {
+    // Remove 'fr/' prefix from slug
+    const slug = post.slug.replace(/^fr\//, '');
+    return {
+      params: { slug },
+      props: { post },
+    };
+  });
 }
 
 const { post } = Astro.props;

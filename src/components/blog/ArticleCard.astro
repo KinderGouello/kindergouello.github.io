@@ -11,6 +11,9 @@ interface Props {
 
 const { title, description, category, publishDate, slug, lang, featured } = Astro.props;
 
+// Remove language prefix from slug if present
+const cleanSlug = slug.replace(/^(en|fr)\//, '');
+
 const formatDate = (date: Date) => {
   return new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'fr-FR', {
     year: 'numeric',
@@ -24,7 +27,7 @@ const formatDate = (date: Date) => {
   {featured && <span class="featured-badge">{lang === 'en' ? 'Featured' : 'En vedette'}</span>}
   <div class="category">{category}</div>
   <h2 class="article-title">
-    <a href={`/${lang}/blog/${slug}/`}>{title}</a>
+    <a href={`/${lang}/blog/${cleanSlug}/`}>{title}</a>
   </h2>
   <p class="article-description">{description}</p>
   <time class="article-date" datetime={publishDate.toISOString()}>
