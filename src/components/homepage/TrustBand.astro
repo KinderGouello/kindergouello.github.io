@@ -1,59 +1,118 @@
 ---
 interface Props {
-  items: string[];
+  title: string;
+  subtitle: string;
+  clients: string[];
 }
 
-const { items } = Astro.props;
+const { title, subtitle, clients } = Astro.props;
 ---
 
-<section class="trust-band">
-  <div class="trust-band-container stagger-parent">
-    {items.map((item) => (
-      <span class="trust-item stagger-item">{item}</span>
-    ))}
+<section class="proven-authority animate-on-scroll">
+  <div class="authority-container">
+    <div class="authority-intro">
+      <h2 class="authority-title">{title}</h2>
+      <p class="authority-subtitle">{subtitle}</p>
+    </div>
+
+    <div class="client-logos stagger-parent">
+      {clients.map((client) => (
+        <div class="client-logo stagger-item">
+          <span class="client-name">{client}</span>
+        </div>
+      ))}
+    </div>
   </div>
 </section>
 
 <style lang="scss">
   @use "@styles/variables" as *;
-  
-  .trust-band {
-    padding: $space-8 $margin-page;
-    background-color: $color-bg-secondary;
-    border-top: 1px solid $color-surface;
-    border-bottom: 1px solid $color-surface;
+
+  .proven-authority {
+    padding: $space-16 $margin-page;
+    background-color: $color-surface-container-low;
+    // No border per "No-Line Rule" - tonal shift creates boundary
   }
-  
-  .trust-band-container {
-    max-width: $max-width-content;
+
+  .authority-container {
+    max-width: $max-width-wide;
     margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: $space-4 $space-6;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: $space-12;
+    align-items: center;
+
+    @media (max-width: $bp-desktop) {
+      grid-template-columns: 1fr;
+      gap: $space-8;
+      text-align: center;
+    }
   }
-  
-  .trust-item {
-    font-size: $text-base;
+
+  .authority-intro {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  .authority-title {
+    font-family: $font-headline;
+    font-size: $text-2xl;
+    font-weight: 700;
+    letter-spacing: $letter-spacing-tight;
+    color: $color-text-primary;
+    line-height: 1.2;
+  }
+
+  .authority-subtitle {
+    font-family: $font-body;
+    font-size: $text-sm;
     font-weight: 500;
     color: $color-text-secondary;
-    padding: $space-2 $space-3;
-    background-color: $color-bg-primary;
-    border-radius: 4px;
-    white-space: nowrap;
   }
-  
-  @media (max-width: $bp-tablet) {
-    .trust-band {
-      padding: $space-6 $space-4;
+
+  .client-logos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-6;
+    opacity: 0.75;
+    transition: opacity $duration-slow $ease-smooth;
+
+    &:hover {
+      opacity: 1;
     }
-    
-    .trust-band-container {
-      gap: $space-2 $space-3;
+
+    @media (max-width: $bp-tablet) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $space-4;
     }
-    
-    .trust-item {
-      font-size: $text-sm;
+  }
+
+  .client-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space-4;
+    background-color: rgba($color-surface-container-lowest, 0.5);
+    transition: all $duration-base $ease-smooth;
+
+    &:hover {
+      background-color: $color-surface-container-lowest;
+      transform: translateY(-2px);
+    }
+  }
+
+  .client-name {
+    font-family: $font-headline;
+    font-size: $text-xl;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: $letter-spacing-tight;
+    color: $color-text-primary;
+    text-align: center;
+
+    @media (max-width: $bp-tablet) {
+      font-size: $text-lg;
     }
   }
 </style>

@@ -1,0 +1,218 @@
+---
+title: "Platform Migrations: A Pragmatic Playbook"
+description: "Migrating platforms is an organizational challenge, not just a technical one. Learn from a real Heroku-to-GCP migration: how to plan, execute, and avoid common pitfalls."
+publishDate: 2026-03-16
+category: "engineering"
+tags: ["migration", "infrastructure", "DevOps", "risk-management"]
+lang: "en"
+featured: true
+draft: false
+---
+
+Platform migrations have a reputation for going badly. Projects drag on for months past their estimates. Teams burn out. Migrations stall midway when the hidden complexity emerges. And even "successful" migrations often leave teams wondering if the pain was worth it.
+
+I've led platform migrations that went well and consulted on migrations that didn't. The difference is rarely technical—it's organizational. Successful migrations understand that moving infrastructure is fundamentally about managing change across people, process, and technology simultaneously.
+
+This is the playbook I wish I'd had when I led the Heroku-to-GCP migration at Louis Vuitton. Not just the technical steps, but the organizational dynamics that determine whether your migration succeeds or becomes a cautionary tale.
+
+## Before You Migrate: The Questions That Matter
+
+The first failure mode in platform migrations is starting for the wrong reasons. "Everyone else is doing it" or "the new technology is better" aren't sufficient justification for months of work and organizational disruption.
+
+### Understand the "Why" Beyond Tech Trends
+
+Before committing to a migration, articulate the business or operational problem you're solving. Not the technical problem—the actual impact on your organization.
+
+At Louis Vuitton, we weren't migrating from Heroku to GCP because GCP was "better." We migrated because:
+1. **Deployment velocity was declining** as the platform grew—what took 10 minutes now took 45 minutes
+2. **Infrastructure costs were scaling poorly**—Heroku's pricing model didn't align with our growth trajectory
+3. **Operational flexibility was limited**—we needed infrastructure-level control Heroku couldn't provide
+
+These were concrete, measurable problems with business impact. "We want to use Kubernetes" isn't a reason; "our deployment pipeline is bottlenecking product delivery" is.
+
+### Assess Organizational Readiness
+
+Platform migrations require sustained organizational effort. Before you start, honestly assess:
+- **Team bandwidth**: Can you dedicate people to this without derailing other work?
+- **Expertise**: Do you have (or can you hire/train) the skills needed?
+- **Stakeholder alignment**: Are product, ops, and executive stakeholders aligned on priorities and timeline?
+- **Risk tolerance**: Can your business handle the disruption and potential downtime?
+
+At Louis Vuitton, we had dedicated bandwidth (I led the effort with two engineers focused on infrastructure), access to GCP expertise through consulting, and executive buy-in. Without all three, the migration would have failed.
+
+### Define Success Criteria
+
+What does "migration complete" actually mean? And how will you know if the migration was worth it?
+
+Our success criteria were specific:
+- All production workloads running on GCP
+- Deployment time under 15 minutes (from 45+ minutes)
+- Infrastructure costs reduced by 30-40%
+- Zero unplanned downtime during migration
+- Team able to operate GCP without external consultants
+
+Notice these are measurable. "Better infrastructure" isn't a success criterion. "Deployment time under 15 minutes" is.
+
+## Migration Strategy: Don't Big-Bang It
+
+The second failure mode is trying to migrate everything at once. Big-bang migrations maximize risk and minimize learning.
+
+### The Strangler Fig Pattern for Gradual Migration
+
+The safest way to migrate is incrementally, using the strangler fig pattern: gradually replace old functionality with new while both run in parallel.
+
+For infrastructure, this means:
+1. Set up the new platform alongside the old
+2. Migrate non-critical services first
+3. Run both platforms in parallel during transition
+4. Gradually shift traffic to the new platform
+5. Decommission the old platform only after new one proves stable
+
+At Louis Vuitton, we migrated over six months:
+- **Month 1-2**: Set up GCP infrastructure, migrate development and staging environments
+- **Month 3-4**: Migrate non-critical production services (background jobs, admin services)
+- **Month 4-5**: Migrate critical production services (customer-facing APIs, data pipelines)
+- **Month 6**: Run both platforms in parallel with gradual traffic shift, then decommission Heroku
+
+This approach gave us learning time. When we hit issues with GCP networking or logging, we discovered them on non-critical services where the impact was minimal.
+
+### Feature Flags and Rollback Plans
+
+Every migration step needs a rollback plan. Not "if things go wrong"—when things go wrong.
+
+We used feature flags at multiple levels:
+- **Traffic routing flags** to gradually shift users between platforms
+- **Application flags** to toggle between old and new infrastructure connections
+- **Circuit breakers** to automatically fall back if new infrastructure showed errors
+
+This isn't over-engineering—it's survival. When our GCP Cloud SQL connection pooling hit unexpected limits during a traffic spike, we rolled back traffic to Heroku in under 5 minutes. We fixed the issue, tested the fix, and rolled forward again the next day.
+
+Without that rollback capability, the incident would have been a multi-hour outage instead of a barely-noticeable blip.
+
+### Parallel Running for Validation
+
+Before fully committing to the new platform, run both platforms in parallel with production traffic. Not just synthetic tests—real user traffic.
+
+We ran Louis Vuitton's mobile APIs on both Heroku and GCP simultaneously for three weeks, with traffic gradually shifting from 10% GCP to 50% to 100%. This parallel running exposed issues our staging tests missed:
+- Regional latency differences that didn't appear in our Paris-based testing
+- Database connection pool exhaustion under real load patterns
+- Caching inconsistencies between platforms
+
+Parallel running is expensive—you're paying for two platforms—but it's cheaper than a major outage.
+
+## Team and Communication: The Human Side
+
+The third failure mode is treating migration as a purely technical project. It's not. It's a change management project that happens to involve technology.
+
+### Stakeholder Alignment on Timeline and Risk
+
+Product managers need to understand that migrations take time and introduce risk. Executives need to understand why you're investing months in "the same functionality."
+
+At Louis Vuitton, we maintained clear communication with stakeholders:
+- **Weekly updates** on migration progress and blockers
+- **Explicit risk assessment** before each migration phase
+- **Clear impact statements** for any feature work delayed by migration
+
+When we discovered the migration would take an extra month due to unexpected database migration complexity, stakeholders were disappointed but not surprised—we'd been transparent about risk all along.
+
+### Developer Training and Documentation
+
+Your team needs to learn the new platform before the migration completes. Waiting until after migration means you're operating infrastructure you don't fully understand.
+
+We invested heavily in team enablement:
+- **GCP training workshops** before migration started
+- **Infrastructure-as-code patterns** documented and shared
+- **Runbooks** for common operations
+- **Regular knowledge sharing** as we learned
+
+By the time migration completed, three engineers could operate GCP confidently without external help. That was the difference between a successful migration and an ongoing dependency on consultants.
+
+### Incident Response Planning
+
+Plan for incidents before they happen. What's your response process when the new platform has issues? Who decides whether to roll back? How do you communicate with users?
+
+We established:
+- **Clear escalation paths** for migration-related incidents
+- **Decision authority** for rollback decisions (I had authority to roll back without escalation if stability was at risk)
+- **Communication templates** for user-facing status updates
+
+When issues occurred—and they did—we responded with coordination rather than chaos.
+
+## Case Study: Heroku to GCP at Louis Vuitton
+
+Let me walk through the specifics of our migration to make these principles concrete.
+
+### The Starting Point
+
+Louis Vuitton's e-commerce platform served millions of users across global mobile applications. The platform was built on Heroku with Node.js services, PostgreSQL databases, and Redis caching. It worked, but cracks were showing:
+- Deployments took 45+ minutes
+- Heroku's pricing didn't scale economically
+- Infrastructure constraints limited what we could build
+
+### The Migration Approach
+
+We chose GCP for control, pricing, and Kubernetes orchestration. Our approach:
+
+1. **Infrastructure as Code from Day One**: Used Terraform for all infrastructure. No manual GCP console clicking. This meant every change was reviewed, versioned, and repeatable.
+
+2. **CI/CD Redesign**: Rebuilt our deployment pipeline with GitHub Actions. Old pipeline was Heroku-specific; new pipeline needed to work with GCP Container Registry and Kubernetes.
+
+3. **Database Migration Strategy**: Used CloudSQL for PostgreSQL with migration via read replicas. We set up replication from Heroku Postgres to CloudSQL, let it sync, then switched writes to CloudSQL. This minimized downtime.
+
+4. **Gradual Service Migration**: Migrated services in waves:
+   - Wave 1: Background jobs and admin services (low risk)
+   - Wave 2: Read-heavy APIs (medium risk, easy to roll back)
+   - Wave 3: Write-heavy APIs and critical services (high risk, extensive testing)
+
+5. **Monitoring and Observability**: Set up comprehensive monitoring before migration. We needed to know immediately if performance or error rates changed.
+
+### The Challenges We Hit
+
+No migration is smooth. Here's what went wrong and how we handled it:
+
+**Challenge 1: Database Connection Pooling**
+- **Problem**: CloudSQL connection limits hit during traffic spikes
+- **Solution**: Adjusted connection pooling in application, implemented PgBouncer
+- **Learning**: Test with real traffic patterns, not synthetic load
+
+**Challenge 2: Regional Latency Variations**
+- **Problem**: Users in Asia experienced higher latency than on Heroku
+- **Solution**: Added GCP regions closer to users, implemented better CDN strategy
+- **Learning**: Geographic testing matters for global applications
+
+**Challenge 3: Team Learning Curve**
+- **Problem**: Engineers unfamiliar with Kubernetes struggled initially
+- **Solution**: Paired experienced and learning engineers, invested in training
+- **Learning**: Plan for ramp-up time; migration isn't just moving workloads
+
+### The Results
+
+After six months:
+- **Deployment time**: Reduced from 45+ minutes to 10-12 minutes (60% improvement)
+- **Infrastructure costs**: Reduced by 40%
+- **Platform stability**: Improved, with better monitoring and incident response
+- **Team capability**: Three engineers fully capable of operating GCP independently
+
+Was it worth it? Yes—but only because we approached it as an organizational project, not just a technical one.
+
+## Lessons Learned: What I'd Do Differently
+
+Even successful migrations have lessons. Here's what I'd change:
+
+1. **Start Even Smaller**: We migrated our smallest services first, but I'd start with even smaller slices—individual endpoints or background jobs—to learn faster with less risk.
+
+2. **Invest More in Automation**: We automated testing and deployment, but I'd invest more in automated rollback and recovery. Manual rollbacks work but add stress.
+
+3. **Document Decisions Sooner**: We documented as we went, but I'd write Architecture Decision Records earlier to capture context while it's fresh.
+
+4. **Budget Extra Time for "The Long Tail"**: The last 10% of migration took 30% of the time. Cleaning up old infrastructure, deprecating old patterns, and ensuring full knowledge transfer takes longer than you think.
+
+## Conclusion: Balance Technical Execution with Organizational Change
+
+Platform migrations succeed when they balance technical execution with organizational change management.
+
+The technical part matters—strangler fig patterns, feature flags, parallel running, infrastructure as code. But the organizational part matters more—stakeholder alignment, team training, incident planning, and transparent communication.
+
+Before your next migration, ask not just "Can we technically do this?" but "Are we organizationally ready?" The second question determines success more than the first.
+
+Migrations are expensive and risky. Do them only when the problem is clear, the organization is ready, and you're prepared to treat it as a change management project that happens to involve moving infrastructure. Everything else is details.

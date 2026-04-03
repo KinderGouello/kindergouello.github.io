@@ -48,10 +48,13 @@ const imageURL = new URL(image, Astro.site);
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={imageURL}>
   
-  <!-- Fonts - Using Google Fonts for Lora and Inter -->
+  <!-- Fonts - Space Grotesk (Architectural Monolith) + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Material Symbols for icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
   
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -59,5 +62,39 @@ const imageURL = new URL(image, Astro.site);
 </head>
 <body>
   <slot />
+
+  <script>
+    // ── Scroll-reveal: observe .animate-on-scroll and .stagger-item elements ──
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+
+    document.querySelectorAll('.animate-on-scroll, .stagger-item').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // ── Header: switch to light variant once hero scrolls out of view ──────
+    const header = document.querySelector('.header-monolith') as HTMLElement | null;
+    const hero = document.querySelector('.hero-monolith') as HTMLElement | null;
+
+    if (header) {
+      if (hero) {
+        const heroObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            header.classList.toggle('light-variant', !entry.isIntersecting);
+          });
+        }, { threshold: 0.05 });
+        heroObserver.observe(hero);
+      } else {
+        // Non-hero pages: header is always light
+        header.classList.add('light-variant');
+      }
+    }
+  </script>
 </body>
 </html>

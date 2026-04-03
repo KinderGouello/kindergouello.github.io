@@ -27,15 +27,17 @@ const description = "Réflexions sur l'ingénierie logicielle, le leadership et 
       <div class="articles-grid">
         {posts.length > 0 ? (
           posts.map((post) => (
-            <ArticleCard
-              title={post.data.title}
-              description={post.data.description}
-              category={post.data.category}
-              publishDate={post.data.publishDate}
-              slug={post.slug}
-              lang="fr"
-              featured={post.data.featured}
-            />
+            <div class={post.data.featured ? 'card-wrapper card-featured' : 'card-wrapper'}>
+              <ArticleCard
+                title={post.data.title}
+                description={post.data.description}
+                category={post.data.category}
+                publishDate={post.data.publishDate}
+                slug={post.slug}
+                lang="fr"
+                featured={post.data.featured}
+              />
+            </div>
           ))
         ) : (
           <p class="no-posts">Aucun article pour le moment. Revenez bientôt!</p>
@@ -48,60 +50,91 @@ const description = "Réflexions sur l'ingénierie logicielle, le leadership et 
 
 <style lang="scss">
   @use "@styles/variables" as *;
-  
+
   .blog-listing {
-    padding: $space-12 $margin-page;
-    min-height: 60vh;
+    padding: $space-20 $margin-page;
+    padding-top: calc($space-20 + 80px); // Account for fixed header
+    min-height: 100vh;
+    background-color: $color-surface;
+    background-image:
+      linear-gradient(to right, rgba($color-outline, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba($color-outline, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
-  
+
   .blog-container {
-    max-width: $max-width-content;
+    max-width: $max-width-wide;
     margin: 0 auto;
   }
-  
+
   .blog-header {
-    text-align: center;
-    margin-bottom: $space-12;
+    margin-bottom: $space-16;
+    max-width: 48rem;
   }
-  
+
   .blog-title {
-    font-family: $font-display;
-    font-size: $text-6xl;
-    margin-bottom: $space-4;
+    font-family: $font-headline;
+    font-size: clamp($text-5xl, 8vw, $text-6xl);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: $letter-spacing-tight;
+    margin-bottom: $space-6;
     color: $color-text-primary;
   }
-  
+
   .blog-description {
-    font-size: $text-xl;
+    font-size: $text-lg;
+    line-height: 1.6;
     color: $color-text-secondary;
-    max-width: 50ch;
-    margin: 0 auto;
+    max-width: 40rem;
   }
-  
+
   .articles-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: $space-6;
+
+    @media (max-width: $bp-desktop) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: $bp-tablet) {
+      grid-template-columns: 1fr;
+      gap: $space-4;
+    }
   }
-  
+
+  .card-wrapper {
+    display: contents;
+  }
+
+  .card-featured {
+    display: block;
+    grid-column: span 2;
+
+    @media (max-width: $bp-tablet) {
+      grid-column: span 1;
+    }
+  }
+
   .no-posts {
+    grid-column: 1 / -1;
     text-align: center;
     color: $color-text-secondary;
     font-size: $text-lg;
-    padding: $space-12;
+    padding: $space-20;
+    background-color: $color-surface-container-lowest;
+    border-radius: 0;
   }
-  
+
   @media (max-width: $bp-tablet) {
     .blog-listing {
-      padding: $space-8 $space-4;
+      padding: $space-16 $space-4;
+      padding-top: calc($space-16 + 80px);
     }
-    
+
     .blog-title {
       font-size: $text-4xl;
-    }
-    
-    .articles-grid {
-      grid-template-columns: 1fr;
     }
   }
 </style>

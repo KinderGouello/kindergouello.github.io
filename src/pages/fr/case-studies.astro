@@ -1,0 +1,511 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import { homepage } from '@data/fr/homepage';
+
+const title = "Études de Cas | Impact d'Ingénierie & Résultats Prouvés";
+const description = "Combler l'écart entre complexité technique et objectifs de direction grâce au leadership structurel et à la précision architecturale.";
+
+const caseStudies = homepage.selectedOutcomes.outcomes;
+---
+
+<BaseLayout title={title} description={description}>
+  <Header />
+  <main>
+    <!-- Hero Section -->
+    <header class="case-studies-hero">
+      <div class="hero-container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <h1 class="hero-headline">
+              Impact d'Ingénierie &<br/>
+              <span class="headline-accent">Résultats Prouvés.</span>
+            </h1>
+          </div>
+          <div class="hero-description">
+            <p>{description}</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Case Studies Grid -->
+    <section class="case-studies-section">
+      <div class="case-studies-container">
+        <div class="studies-grid">
+          {caseStudies.map((study, index) => (
+            <article class:list={[
+              'study-card',
+              index % 2 === 0 ? 'study-left' : 'study-right'
+            ]}>
+              <div class="study-image-wrapper">
+                <div class="study-image-placeholder">
+                  {/* Placeholder - would use actual image */}
+                  <div class="image-gradient"></div>
+                </div>
+                <div class={index % 2 === 0 ? 'study-number-tl' : 'study-number-br'}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                </div>
+              </div>
+              <div class="study-content">
+                <div class="study-company">
+                  <span class="company-name">{study.company}</span>
+                </div>
+                <h2 class="study-title">{study.title}</h2>
+                <div class:list={[
+                  'outcome-box',
+                  index % 3 === 0 ? 'outcome-primary' : index % 3 === 1 ? 'outcome-light' : 'outcome-dark'
+                ]}>
+                  <span class="outcome-label">Le Résultat</span>
+                  <span class="outcome-value">{study.outcome}</span>
+                </div>
+                <p class="study-description">{study.description}</p>
+                <a href="#" class="study-link">
+                  <span>Lire le Rapport d'Impact</span>
+                  <span class="material-symbols-outlined arrow">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Executive CTA -->
+    <section class="case-studies-cta">
+      <div class="cta-container">
+        <h2 class="cta-title">
+          Prêt à concevoir<br/>
+          votre prochaine <span class="cta-accent">percée?</span>
+        </h2>
+        <div class="cta-buttons">
+          <a href="/fr/contact" class="cta-primary">Planifier une Consultation</a>
+          <a href="/fr/services" class="cta-secondary">Voir les Services</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+
+  // Hero Section
+  .case-studies-hero {
+    position: relative;
+    padding: $space-20 $margin-page;
+    padding-top: calc($space-20 + 80px); // Account for fixed header
+    overflow: hidden;
+    background-image:
+      linear-gradient(to right, rgba($color-outline, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba($color-outline, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .hero-container {
+    max-width: $max-width-wide;
+    margin: 0 auto;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: $space-12;
+    align-items: end;
+
+    @media (max-width: $bp-desktop) {
+      grid-template-columns: 1fr;
+      gap: $space-8;
+    }
+  }
+
+  .hero-headline {
+    font-family: $font-headline;
+    font-size: clamp($text-5xl, 10vw, $text-7xl);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: $letter-spacing-tight;
+    color: $color-text-primary;
+  }
+
+  .headline-accent {
+    color: $color-primary;
+  }
+
+  .hero-description {
+    padding-bottom: $space-4;
+
+    p {
+      font-size: $text-lg;
+      line-height: 1.6;
+      color: $color-text-secondary;
+      border-left: 2px solid $color-outline;
+      padding-left: $space-6;
+    }
+  }
+
+  // Case Studies Section
+  .case-studies-section {
+    padding: $space-20 $margin-page;
+    background-color: $color-surface;
+  }
+
+  .case-studies-container {
+    max-width: $max-width-wide;
+    margin: 0 auto;
+  }
+
+  .studies-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-20;
+
+    @media (max-width: $bp-desktop) {
+      gap: $space-16;
+    }
+  }
+
+  .study-card {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: $space-12;
+    transition: all $duration-slow $ease-smooth;
+
+    @media (max-width: $bp-desktop) {
+      grid-template-columns: 1fr;
+      gap: $space-8;
+    }
+
+    &:hover {
+      .study-image-placeholder {
+        filter: grayscale(0);
+        transform: scale(1.05);
+      }
+
+      .study-link {
+        gap: $space-4;
+      }
+    }
+  }
+
+  .study-left {
+    grid-template-columns: 7fr 5fr;
+
+    @media (max-width: $bp-desktop) {
+      grid-template-columns: 1fr;
+
+      .study-image-wrapper {
+        order: 1;
+      }
+
+      .study-content {
+        order: 2;
+      }
+    }
+  }
+
+  .study-right {
+    grid-template-columns: 5fr 7fr;
+
+    .study-image-wrapper {
+      order: 2;
+    }
+
+    .study-content {
+      order: 1;
+    }
+
+    @media (max-width: $bp-desktop) {
+      grid-template-columns: 1fr;
+
+      .study-image-wrapper {
+        order: 1;
+      }
+
+      .study-content {
+        order: 2;
+      }
+    }
+  }
+
+  .study-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    background-color: $color-surface-container-low;
+  }
+
+  .study-image-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    filter: grayscale(1);
+    transition: all $duration-slow $ease-smooth;
+  }
+
+  .image-gradient {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,
+      $color-surface-container 0%,
+      $color-surface-container-high 50%,
+      $color-surface-container-highest 100%
+    );
+  }
+
+  .study-number-tl,
+  .study-number-br {
+    position: absolute;
+    width: 4rem;
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+    span {
+      font-family: $font-headline;
+      font-size: $text-2xl;
+      font-weight: 700;
+      color: $color-text-primary;
+    }
+  }
+
+  .study-number-tl {
+    top: $space-8;
+    left: $space-8;
+  }
+
+  .study-number-br {
+    bottom: $space-8;
+    right: $space-8;
+  }
+
+  .study-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .study-company {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    margin-bottom: $space-6;
+  }
+
+  .company-name {
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    color: $color-text-secondary;
+  }
+
+  .study-title {
+    font-family: $font-headline;
+    font-size: $text-4xl;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: $letter-spacing-tight;
+    color: $color-text-primary;
+    margin-bottom: $space-6;
+  }
+
+  .outcome-box {
+    padding: $space-6;
+    margin-bottom: $space-6;
+  }
+
+  .outcome-primary {
+    background-color: $color-primary;
+
+    .outcome-label {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .outcome-value {
+      color: white;
+    }
+  }
+
+  .outcome-light {
+    background-color: $color-surface-container-highest;
+
+    .outcome-label {
+      color: $color-primary;
+      font-weight: 700;
+    }
+
+    .outcome-value {
+      color: $color-text-primary;
+    }
+  }
+
+  .outcome-dark {
+    background-color: $color-text-primary;
+
+    .outcome-label {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .outcome-value {
+      color: white;
+    }
+  }
+
+  .outcome-label {
+    display: block;
+    font-family: $font-label;
+    font-size: $text-xs;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    margin-bottom: $space-1;
+  }
+
+  .outcome-value {
+    display: block;
+    font-family: $font-headline;
+    font-size: $text-3xl;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: $letter-spacing-tight;
+  }
+
+  .study-description {
+    font-size: $text-base;
+    line-height: 1.6;
+    color: $color-text-secondary;
+    margin-bottom: $space-8;
+  }
+
+  .study-link {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    color: $color-primary;
+    font-family: $font-headline;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    text-decoration: none;
+    transition: gap $duration-base $ease-smooth;
+
+    .arrow {
+      font-size: 1rem;
+    }
+  }
+
+  // Executive CTA
+  .case-studies-cta {
+    position: relative;
+    padding: $space-20 $margin-page;
+    background-color: $color-surface-container-low;
+    border-top: 1px solid rgba($color-outline-variant, 0.2);
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba($color-outline, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba($color-outline, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.4;
+    }
+  }
+
+  .cta-container {
+    position: relative;
+    z-index: 10;
+    max-width: $max-width-wide;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .cta-title {
+    font-family: $font-headline;
+    font-size: clamp($text-4xl, 8vw, $text-6xl);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: $letter-spacing-tight;
+    color: $color-text-primary;
+    margin-bottom: $space-12;
+  }
+
+  .cta-accent {
+    color: $color-primary;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: $space-6;
+    flex-wrap: wrap;
+  }
+
+  .cta-primary,
+  .cta-secondary {
+    display: inline-block;
+    padding: $space-5 $space-10;
+    font-family: $font-headline;
+    font-size: $text-sm;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-wide;
+    text-decoration: none;
+    border-radius: 0;
+    transition: all $duration-base $ease-smooth;
+  }
+
+  .cta-primary {
+    background-color: $color-primary;
+    color: white;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      background-color: $color-primary-container;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  .cta-secondary {
+    background-color: white;
+    color: $color-text-primary;
+    border: 2px solid rgba($color-primary, 0.2);
+
+    &:hover {
+      background-color: $color-surface-container-high;
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  @media (max-width: $bp-tablet) {
+    .case-studies-hero {
+      padding: $space-16 $space-4;
+      padding-top: calc($space-16 + 80px);
+    }
+
+    .case-studies-section,
+    .case-studies-cta {
+      padding: $space-16 $space-4;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>

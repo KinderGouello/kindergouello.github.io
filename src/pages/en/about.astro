@@ -1,0 +1,454 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import { about } from '@data/en/about';
+
+const title = "Philosophy of Engineering Leadership | Gouello Consulting";
+const description = about.hero.description;
+---
+
+<BaseLayout title={title} description={description}>
+  <Header />
+  <main>
+    <!-- Hero Section -->
+    <section class="about-hero">
+      <div class="hero-container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <h1 class="hero-headline">
+              The Philosophy of Engineering <span class="headline-accent">Leadership.</span>
+            </h1>
+            <p class="hero-description">{about.hero.description}</p>
+          </div>
+          <div class="hero-image">
+            <div class="image-placeholder">
+              <div class="image-gradient"></div>
+              <div class="image-accent-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mindset Section -->
+    <section class="mindset-section">
+      <div class="mindset-container">
+        <div class="mindset-grid">
+          {about.mindset.map((principle) => (
+            <div class="mindset-card">
+              <span class="mindset-number">{principle.number}. {principle.label}</span>
+              <h3 class="mindset-title">{principle.title}</h3>
+              <p class="mindset-description">{principle.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Trust Me -->
+    <section class="trust-section">
+      <div class="trust-container">
+        <h2 class="trust-title">{about.whyTrustMe.title}</h2>
+        <div class="stats-grid">
+          {about.whyTrustMe.stats.map((stat) => (
+            <div class="stat-card">
+              <span class="stat-value">{stat.value}</span>
+              <span class="stat-label">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+        <div class="testimonial-block">
+          <p class="testimonial-quote">"{about.whyTrustMe.testimonial.quote}"</p>
+          <div class="testimonial-attribution">
+            <span class="attribution-author">{about.whyTrustMe.testimonial.author}</span>
+            <span class="attribution-company">{about.whyTrustMe.testimonial.company}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark CTA -->
+    <section class="about-cta-dark">
+      <div class="cta-container">
+        <h2 class="cta-title">{about.cta.title}</h2>
+        <p class="cta-description">{about.cta.description}</p>
+        <div class="cta-buttons">
+          <a href={about.cta.primaryCta.href} class="cta-primary">{about.cta.primaryCta.text}</a>
+          <a href={about.cta.secondaryCta.href} class="cta-secondary">{about.cta.secondaryCta.text}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+
+  // Hero Section
+  .about-hero {
+    position: relative;
+    min-height: 800px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-image:
+      linear-gradient(to right, rgba($color-outline, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba($color-outline, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .hero-container {
+    max-width: $max-width-wide;
+    margin: 0 auto;
+    padding: calc($space-20 + 80px) $margin-page $space-20;
+    width: 100%;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: $space-12;
+    align-items: center;
+
+    @media (max-width: $bp-desktop) {
+      grid-template-columns: 1fr;
+      gap: $space-8;
+    }
+  }
+
+  .hero-headline {
+    font-family: $font-headline;
+    font-size: clamp($text-4xl, 8vw, $text-7xl);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: $letter-spacing-tight;
+    color: $color-text-primary;
+    margin-bottom: $space-8;
+  }
+
+  .headline-accent {
+    color: $color-primary;
+  }
+
+  .hero-description {
+    font-size: $text-xl;
+    line-height: 1.6;
+    color: $color-text-secondary;
+    max-width: 42rem;
+  }
+
+  .hero-image {
+    position: relative;
+  }
+
+  .image-placeholder {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background-color: $color-surface-container-highest;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.1);
+  }
+
+  .image-gradient {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,
+      $color-surface-container-high 0%,
+      $color-surface-container-highest 50%,
+      $color-surface-container 100%
+    );
+    filter: grayscale(1) contrast(1.25);
+  }
+
+  .image-accent-bar {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 4rem;
+    height: 4px;
+    background-color: $color-primary;
+    margin: $space-8;
+  }
+
+  // Mindset Section
+  .mindset-section {
+    padding: $space-20 $margin-page;
+    background-color: $color-surface-container-low;
+  }
+
+  .mindset-container {
+    max-width: $max-width-wide;
+    margin: 0 auto;
+  }
+
+  .mindset-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-16;
+
+    @media (max-width: $bp-desktop) {
+      grid-template-columns: 1fr;
+      gap: $space-8;
+    }
+  }
+
+  .mindset-card {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+  }
+
+  .mindset-number {
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    color: $color-primary;
+  }
+
+  .mindset-title {
+    font-family: $font-headline;
+    font-size: $text-2xl;
+    font-weight: 700;
+    line-height: 1.3;
+    color: $color-text-primary;
+  }
+
+  .mindset-description {
+    font-size: $text-base;
+    line-height: 1.6;
+    color: $color-text-secondary;
+  }
+
+  // Trust Section
+  .trust-section {
+    padding: $space-20 $margin-page;
+    background-color: $color-surface;
+  }
+
+  .trust-container {
+    max-width: $max-width-wide;
+    margin: 0 auto;
+  }
+
+  .trust-title {
+    font-family: $font-headline;
+    font-size: clamp($text-3xl, 5vw, $text-4xl);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: $letter-spacing-tight;
+    color: $color-text-primary;
+    margin-bottom: $space-12;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-bottom: $space-16;
+    border-top: 1px solid $color-surface-container-high;
+
+    @media (max-width: $bp-desktop) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: $bp-tablet) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: $space-8 $space-6;
+    border-right: 1px solid $color-surface-container-high;
+
+    &:last-child {
+      border-right: none;
+    }
+
+    @media (max-width: $bp-desktop) {
+      border-right: none;
+      border-bottom: 1px solid $color-surface-container-high;
+      padding: $space-6;
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+
+  .stat-value {
+    font-family: $font-headline;
+    font-size: clamp($text-4xl, 5vw, $text-5xl);
+    font-weight: 700;
+    line-height: 1;
+    color: $color-text-primary;
+    margin-bottom: $space-3;
+  }
+
+  .stat-label {
+    font-family: $font-label;
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $color-text-secondary;
+    max-width: 16ch;
+  }
+
+  .testimonial-block {
+    max-width: 48rem;
+    padding: $space-10;
+    background-color: $color-surface-container-low;
+    border-left: 4px solid $color-primary;
+  }
+
+  .testimonial-quote {
+    font-size: $text-xl;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.6;
+    color: $color-text-primary;
+    margin-bottom: $space-6;
+  }
+
+  .testimonial-attribution {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  .attribution-author {
+    font-family: $font-label;
+    font-size: $text-sm;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  .attribution-company {
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    color: $color-primary;
+  }
+
+  // Dark CTA Section
+  .about-cta-dark {
+    position: relative;
+    padding: $space-20 $margin-page;
+    background-color: #0d0d0d;
+    color: white;
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.1;
+    }
+  }
+
+  .cta-container {
+    position: relative;
+    z-index: 10;
+    max-width: $max-width-content;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .cta-title {
+    font-family: $font-headline;
+    font-size: clamp($text-3xl, 5vw, $text-4xl);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: $letter-spacing-tight;
+    color: white;
+    margin-bottom: $space-6;
+  }
+
+  .cta-description {
+    font-size: $text-lg;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 36rem;
+    margin: 0 auto $space-10;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: $space-4;
+    flex-wrap: wrap;
+  }
+
+  .cta-primary,
+  .cta-secondary {
+    display: inline-block;
+    padding: $space-4 $space-8;
+    font-family: $font-headline;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    text-decoration: none;
+    border-radius: 0;
+    transition: all $duration-base $ease-smooth;
+  }
+
+  .cta-primary {
+    background-color: $color-primary;
+    color: white;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+
+    &:hover {
+      background-color: $color-primary-container;
+      transform: scale(1.05);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  .cta-secondary {
+    background-color: transparent;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.6);
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  @media (max-width: $bp-tablet) {
+    .about-hero {
+      min-height: 600px;
+    }
+
+    .hero-container {
+      padding: $space-16 $space-4;
+    }
+
+    .mindset-section,
+    .trust-section,
+    .about-cta-dark {
+      padding: $space-16 $space-4;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>

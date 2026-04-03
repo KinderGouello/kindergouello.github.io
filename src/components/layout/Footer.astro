@@ -4,141 +4,232 @@ import LanguageSwitcher from '@components/i18n/LanguageSwitcher.astro';
 
 const lang = getLanguageFromUrl(Astro.url);
 const year = new Date().getFullYear();
+
+// Footer content
+const footer = lang === 'en'
+  ? {
+      tagline: 'Scaling Engineering Impact',
+      navigation: { title: 'Navigation', links: [
+        { label: 'Home', href: `/${lang}/` },
+        { label: 'Services', href: `/${lang}/#services` },
+        { label: 'Case Studies', href: `/${lang}/#outcomes` },
+        { label: 'Blog', href: `/${lang}/blog/` },
+      ]},
+      connect: { title: 'Connect', links: [
+        { label: 'Email', href: 'mailto:remy@gouello.com', icon: 'mail' },
+        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/remygouello', icon: 'link' },
+        { label: 'GitHub', href: 'https://github.com/kindergouello', icon: 'code' },
+      ]},
+      legal: { title: 'More', links: [
+        { label: 'About', href: `/${lang}/about` },
+        { label: 'Contact', href: `/${lang}/contact` },
+      ]},
+      copyright: 'All rights reserved.'
+    }
+  : {
+      tagline: 'Accélérer l\'Impact d\'Ingénierie',
+      navigation: { title: 'Navigation', links: [
+        { label: 'Accueil', href: `/${lang}/` },
+        { label: 'Services', href: `/${lang}/#services` },
+        { label: 'Études de Cas', href: `/${lang}/#outcomes` },
+        { label: 'Blog', href: `/${lang}/blog/` },
+      ]},
+      connect: { title: 'Connexion', links: [
+        { label: 'Email', href: 'mailto:remy@gouello.com', icon: 'mail' },
+        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/remygouello', icon: 'link' },
+        { label: 'GitHub', href: 'https://github.com/kindergouello', icon: 'code' },
+      ]},
+      legal: { title: 'Plus', links: [
+        { label: 'À Propos', href: `/${lang}/about` },
+        { label: 'Contact', href: `/${lang}/contact` },
+      ]},
+      copyright: 'Tous droits réservés.'
+    };
 ---
 
-<footer class="footer">
+<footer class="footer-monolith">
   <div class="footer-container">
-    <div class="footer-main">
-      <div class="footer-brand">
-        <h3 class="brand-name">Gouello Consulting</h3>
-        <p class="brand-tagline">
-          {lang === 'en' 
-            ? 'Build systems. Lead teams.' 
-            : 'Construire des systèmes. Diriger des équipes.'}
-        </p>
-      </div>
-      
-      <div class="footer-links">
-        <div class="footer-section">
-          <h4>{lang === 'en' ? 'Connect' : 'Connexion'}</h4>
-          <a href="mailto:contact@gouello.com" class="footer-link">Email</a>
-          <a href="https://www.linkedin.com/in/remygouello" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
-          <a href="https://github.com/kindergouello" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+    <div class="footer-grid">
+      <!-- Brand Column -->
+      <div class="footer-column">
+        <div class="footer-brand">
+          <h3 class="brand-name">GOUELLO<br/>CONSULTING</h3>
+          <p class="brand-tagline">{footer.tagline}</p>
         </div>
-        
-        <div class="footer-section">
-          <h4>{lang === 'en' ? 'Navigate' : 'Navigation'}</h4>
-          <a href={`/${lang}/`} class="footer-link">{lang === 'en' ? 'Home' : 'Accueil'}</a>
-          <a href={`/${lang}/blog/`} class="footer-link">Blog</a>
+      </div>
+
+      <!-- Navigation Column -->
+      <div class="footer-column">
+        <h4 class="footer-title">{footer.navigation.title}</h4>
+        <nav class="footer-links">
+          {footer.navigation.links.map(link => (
+            <a href={link.href} class="footer-link">{link.label}</a>
+          ))}
+        </nav>
+      </div>
+
+      <!-- Connect Column -->
+      <div class="footer-column">
+        <h4 class="footer-title">{footer.connect.title}</h4>
+        <div class="footer-links">
+          {footer.connect.links.map(link => (
+            <a href={link.href} class="footer-link footer-link-icon" target="_blank" rel="noopener noreferrer">
+              <span class="material-symbols-outlined">{link.icon}</span>
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Legal Column -->
+      <div class="footer-column">
+        <h4 class="footer-title">{footer.legal.title}</h4>
+        <div class="footer-links">
+          {footer.legal.links.map(link => (
+            <a href={link.href} class="footer-link">{link.label}</a>
+          ))}
+          <LanguageSwitcher />
         </div>
       </div>
     </div>
-    
+
     <div class="footer-bottom">
       <p class="copyright">
-        © {year} Rémy Gouello. {lang === 'en' ? 'All rights reserved.' : 'Tous droits réservés.'}
+        © {year} Rémy Gouello. {footer.copyright}
       </p>
-      <LanguageSwitcher />
+      <p class="footer-note">
+        Built with <span class="material-symbols-outlined">favorite</span> using Astro
+      </p>
     </div>
   </div>
 </footer>
 
 <style lang="scss">
   @use "@styles/variables" as *;
-  
-  .footer {
-    background-color: $color-bg-secondary;
-    border-top: 1px solid $color-surface;
-    margin-top: $space-20;
+
+  .footer-monolith {
+    background-color: $color-surface-container-low;
+    margin-top: 0;
+    // No border-top per "No-Line Rule" - tonal shift creates boundary
   }
-  
+
   .footer-container {
     max-width: $max-width-wide;
     margin: 0 auto;
-    padding: $space-12 $margin-page $space-6;
+    padding: $space-16 $margin-page $space-8;
+
+    @media (max-width: $bp-tablet) {
+      padding: $space-12 $space-4 $space-6;
+    }
   }
-  
-  .footer-main {
+
+  .footer-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: $space-8;
-    margin-bottom: $space-8;
-  }
-  
-  .footer-brand {
-    .brand-name {
-      font-family: $font-display;
-      font-size: $text-2xl;
-      margin-bottom: $space-2;
-      color: $color-text-primary;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $space-12;
+    margin-bottom: $space-12;
+
+    @media (max-width: $bp-desktop) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $space-8;
     }
-    
-    .brand-tagline {
-      color: $color-text-secondary;
-      font-size: $text-lg;
+
+    @media (max-width: $bp-tablet) {
+      grid-template-columns: 1fr;
+      gap: $space-8;
     }
   }
-  
-  .footer-links {
-    display: flex;
-    gap: $space-8;
-    justify-content: flex-end;
-  }
-  
-  .footer-section {
+
+  .footer-column {
     display: flex;
     flex-direction: column;
-    gap: $space-2;
-    
-    h4 {
-      font-size: $text-sm;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: $color-text-tertiary;
-      margin-bottom: $space-1;
+    gap: $space-4;
+  }
+
+  .footer-brand {
+    .brand-name {
+      font-family: $font-headline;
+      font-size: $text-2xl;
+      font-weight: 800;
+      letter-spacing: $letter-spacing-tight;
+      line-height: 1.2;
+      color: $color-text-primary;
+      margin-bottom: $space-2;
+    }
+
+    .brand-tagline {
+      font-family: $font-body;
+      font-size: $text-base;
+      color: $color-text-secondary;
+      line-height: 1.6;
     }
   }
-  
+
+  .footer-title {
+    font-family: $font-headline;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    color: $color-text-tertiary;
+    margin-bottom: $space-2;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
   .footer-link {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-family: $font-body;
+    font-size: $text-base;
     color: $color-text-secondary;
     text-decoration: none;
-    font-size: $text-base;
     transition: color $duration-fast $ease-smooth;
-    
+
     &:hover {
-      color: $color-accent;
+      color: $color-primary;
+    }
+
+    .material-symbols-outlined {
+      font-size: 18px;
     }
   }
-  
+
   .footer-bottom {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: $space-6;
-    border-top: 1px solid $color-mist;
-  }
-  
-  .copyright {
-    color: $color-text-tertiary;
-    font-size: $text-sm;
-  }
-  
-  @media (max-width: $bp-tablet) {
-    .footer-main {
-      grid-template-columns: 1fr;
-      gap: $space-6;
-    }
-    
-    .footer-links {
-      justify-content: flex-start;
-      gap: $space-6;
-    }
-    
-    .footer-bottom {
+    padding-top: $space-8;
+    // No border-top per "No-Line Rule"
+
+    @media (max-width: $bp-tablet) {
       flex-direction: column;
       gap: $space-4;
       align-items: flex-start;
+    }
+  }
+
+  .copyright {
+    font-family: $font-body;
+    font-size: $text-sm;
+    color: $color-text-tertiary;
+  }
+
+  .footer-note {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+    font-size: $text-sm;
+    color: $color-text-tertiary;
+
+    .material-symbols-outlined {
+      font-size: 14px;
+      color: $color-error;
     }
   }
 </style>

@@ -4,93 +4,483 @@ import LanguageSwitcher from '@components/i18n/LanguageSwitcher.astro';
 
 const lang = getLanguageFromUrl(Astro.url);
 const currentPath = Astro.url.pathname;
+
+// Navigation items based on language
+const navItems = lang === 'en'
+  ? [
+      { label: 'Home', href: `/${lang}/` },
+      { label: 'Services', href: `/${lang}/services` },
+      { label: 'Case Studies', href: `/${lang}/case-studies` },
+      { label: 'About', href: `/${lang}/about` },
+      { label: 'Blog', href: `/${lang}/blog/` },
+    ]
+  : [
+      { label: 'Accueil', href: `/${lang}/` },
+      { label: 'Services', href: `/${lang}/services` },
+      { label: 'Études de Cas', href: `/${lang}/case-studies` },
+      { label: 'À Propos', href: `/${lang}/about` },
+      { label: 'Blog', href: `/${lang}/blog/` },
+    ];
+
+const ctaText = lang === 'en' ? 'Book an Audit' : 'Réserver un Audit';
 ---
 
-<header class="header">
+<header class="header-monolith">
   <div class="header-container">
-    <a href={`/${lang}/`} class="brand">
-      <span class="brand-text">Gouello Consulting</span>
+    <a href={`/${lang}/`} class="brand-monolith">
+      <span class="brand-text">GOUELLO CONSULTING</span>
+      <span class="brand-subtitle">Engineering Leadership</span>
     </a>
-    
-    <nav class="nav">
-      <a href={`/${lang}/`} class:list={['nav-link', { active: currentPath === `/${lang}/` }]}>
-        {lang === 'en' ? 'Home' : 'Accueil'}
+
+    <!-- Desktop Navigation -->
+    <nav class="nav-desktop">
+      <div class="nav-items">
+        {navItems.map(item => (
+          <a
+            href={item.href}
+            class:list={[
+              'nav-link-monolith',
+              { 'active': currentPath === item.href || (item.href !== `/${lang}/` && currentPath.startsWith(item.href)) }
+            ]}
+          >
+            {item.label}
+          </a>
+        ))}
+
+        <LanguageSwitcher />
+      </div>
+
+      <a href={`/${lang}/contact`} class="cta-button-monolith">
+        {ctaText}
       </a>
-      <a href={`/${lang}/blog/`} class:list={['nav-link', { active: currentPath.startsWith(`/${lang}/blog`) }]}>
-        Blog
-      </a>
-      <LanguageSwitcher />
     </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      class="mobile-menu-toggle"
+      id="mobile-menu-toggle"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <span class="material-symbols-outlined toggle-icon" data-icon="open">menu</span>
+      <span class="material-symbols-outlined toggle-icon" data-icon="close">close</span>
+    </button>
   </div>
 </header>
 
+<!-- Mobile Navigation Overlay -->
+<nav
+  class="mobile-nav"
+  id="mobile-nav"
+  aria-hidden="true"
+  aria-label="Mobile navigation"
+>
+  <div class="mobile-nav-inner">
+    <div class="mobile-nav-links">
+      {navItems.map(item => (
+        <a
+          href={item.href}
+          class:list={[
+            'mobile-nav-link',
+            { 'active': currentPath === item.href || (item.href !== `/${lang}/` && currentPath.startsWith(item.href)) }
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+    <div class="mobile-nav-footer">
+      <a href={`/${lang}/contact`} class="mobile-nav-cta">{ctaText}</a>
+      <LanguageSwitcher />
+    </div>
+  </div>
+</nav>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle') as HTMLButtonElement | null;
+  const nav = document.getElementById('mobile-nav') as HTMLElement | null;
+
+  function openMenu() {
+    nav?.classList.add('is-open');
+    toggle?.setAttribute('aria-expanded', 'true');
+    nav?.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    nav?.classList.remove('is-open');
+    toggle?.setAttribute('aria-expanded', 'false');
+    nav?.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = nav?.classList.contains('is-open');
+    isOpen ? closeMenu() : openMenu();
+  });
+
+  nav?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav?.classList.contains('is-open')) closeMenu();
+  });
+</script>
+
 <style lang="scss">
   @use "@styles/variables" as *;
-  
-  .header {
-    position: sticky;
+
+  .header-monolith {
+    position: fixed;
     top: 0;
-    background-color: rgba($color-bg-primary, 0.95);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid $color-surface;
+    width: 100%;
     z-index: 100;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition:
+      background-color 0.4s $ease-smooth,
+      border-color 0.4s $ease-smooth;
   }
-  
+
   .header-container {
-    max-width: $max-width-wide;
-    margin: 0 auto;
-    padding: $space-4 $margin-page;
     display: flex;
     justify-content: space-between;
     align-items: center;
-  }
-  
-  .brand {
-    text-decoration: none;
-    color: $color-text-primary;
-    font-family: $font-display;
-    font-size: $text-xl;
-    font-weight: 600;
-    transition: color $duration-fast $ease-smooth;
-    
-    &:hover {
-      color: $color-accent;
+    padding: 0 $space-12;
+    height: 5rem;
+    max-width: $max-width-ultra;
+    margin: 0 auto;
+
+    @media (max-width: $bp-desktop) {
+      padding: 0 $space-6;
+    }
+
+    @media (max-width: $bp-tablet) {
+      padding: 0 $space-4;
+      height: 4rem;
     }
   }
-  
-  .nav {
+
+  .brand-monolith {
     display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    transition: opacity $duration-fast $ease-smooth;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  .brand-text {
+    font-family: $font-headline;
+    font-size: $text-lg;
+    font-weight: 800;
+    letter-spacing: $letter-spacing-tight;
+    color: white;
+    line-height: 1;
+
+    @media (max-width: $bp-tablet) {
+      font-size: $text-base;
+    }
+  }
+
+  .brand-subtitle {
+    font-family: $font-label;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-wide;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 2px;
+
+    @media (max-width: $bp-tablet) {
+      font-size: 8px;
+    }
+  }
+
+  .nav-desktop {
+    display: none;
+    align-items: center;
+    gap: $space-8;
+
+    @media (min-width: $bp-desktop) {
+      display: flex;
+    }
+  }
+
+  .nav-items {
+    display: flex;
+    align-items: center;
+    gap: $space-8;
+  }
+
+  .nav-link-monolith {
+    position: relative;
+    font-family: $font-headline;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-wide;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.7);
+    padding-bottom: 4px;
+    transition: color $duration-base $ease-smooth;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: $color-primary-on-dark;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    &:hover {
+      color: white;
+
+      &::after {
+        transform: scaleX(0.5);
+      }
+    }
+
+    &.active {
+      color: $color-primary-on-dark;
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  .cta-button-monolith {
+    padding: $space-3 $space-6;
+    background-color: $color-primary;
+    color: $color-on-primary;
+    font-family: $font-headline;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: $letter-spacing-wide;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba($color-primary, 0.3);
+    transition: all $duration-base $ease-smooth;
+
+    &:hover {
+      background-color: $color-primary-container;
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba($color-primary, 0.4);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: $space-2;
+    position: relative;
+
+    @media (min-width: $bp-desktop) {
+      display: none;
+    }
+
+    .toggle-icon {
+      font-size: 24px;
+      transition: opacity $duration-fast $ease-smooth, transform $duration-fast $ease-smooth;
+    }
+
+    // Show menu icon by default, hide close icon
+    .toggle-icon[data-icon="close"] {
+      position: absolute;
+      opacity: 0;
+      transform: rotate(-90deg);
+    }
+
+    &[aria-expanded="true"] {
+      .toggle-icon[data-icon="open"] {
+        opacity: 0;
+        transform: rotate(90deg);
+      }
+      .toggle-icon[data-icon="close"] {
+        opacity: 1;
+        transform: rotate(0deg);
+      }
+    }
+  }
+
+  // ── Mobile Navigation Overlay ─────────────────────────────────────────
+  // Scoped outside the header block since it's a sibling element
+
+
+  .mobile-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 99; // Sits below the header (z-index: 100)
+    background-color: rgba(8, 8, 8, 0.98);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s $ease-smooth;
+
+    @media (min-width: $bp-desktop) {
+      display: none;
+    }
+
+    &.is-open {
+      opacity: 1;
+      pointer-events: all;
+    }
+  }
+
+  .mobile-nav-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $space-12;
+    padding: $space-8;
+    width: 100%;
+    text-align: center;
+  }
+
+  .mobile-nav-links {
+    display: flex;
+    flex-direction: column;
     align-items: center;
     gap: $space-6;
   }
-  
-  .nav-link {
-    color: $color-text-secondary;
+
+  .mobile-nav-link {
+    font-family: $font-headline;
+    font-size: $text-4xl;
+    font-weight: 800;
+    letter-spacing: $letter-spacing-tight;
+    text-transform: uppercase;
     text-decoration: none;
-    font-weight: 500;
-    transition: color $duration-fast $ease-smooth;
-    position: relative;
-    
-    &:hover {
-      color: $color-text-primary;
-    }
-    
+    color: rgba(255, 255, 255, 0.5);
+    transition: color $duration-base $ease-smooth;
+    line-height: 1;
+
+    &:hover,
     &.active {
-      color: $color-accent;
+      color: white;
+    }
+
+    &.active {
+      color: $color-primary-on-dark;
     }
   }
-  
-  @media (max-width: $bp-tablet) {
-    .header-container {
-      padding: $space-3 $space-4;
+
+  .mobile-nav-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-6;
+  }
+
+  .mobile-nav-cta {
+    display: inline-block;
+    padding: $space-4 $space-8;
+    background-color: $color-primary;
+    color: white;
+    font-family: $font-headline;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    text-decoration: none;
+
+    &:hover {
+      background-color: $color-primary-container;
     }
-    
-    .nav {
-      gap: $space-4;
+  }
+
+  // Override LanguageSwitcher colors when header is dark
+  .header-monolith:not(.light-variant) {
+    :global(.language-switcher .current-lang) {
+      color: rgba(255, 255, 255, 0.7);
     }
-    
+
+    :global(.language-switcher .alternate-lang) {
+      color: rgba(255, 255, 255, 0.45);
+
+      &:hover {
+        color: white;
+      }
+    }
+  }
+
+  // Override LanguageSwitcher in dark mobile nav overlay
+  .mobile-nav {
+    :global(.language-switcher .current-lang) {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    :global(.language-switcher .alternate-lang) {
+      color: rgba(255, 255, 255, 0.45);
+
+      &:hover {
+        color: white;
+      }
+    }
+  }
+
+  // Light variant (for when scrolled past hero - can be added later with JS)
+  .header-monolith.light-variant {
+    background-color: rgba($color-surface, 0.9);
+    border-bottom-color: rgba($color-outline-variant, 0.3);
+
     .brand-text {
-      font-size: $text-lg;
+      color: $color-text-primary;
+    }
+
+    .brand-subtitle {
+      color: $color-text-secondary;
+    }
+
+    .nav-link-monolith {
+      color: $color-text-secondary;
+
+      &::after {
+        background-color: $color-primary;
+      }
+
+      &:hover {
+        color: $color-text-primary;
+      }
+
+      &.active {
+        color: $color-primary;
+      }
+    }
+
+    .mobile-menu-toggle {
+      color: $color-text-primary;
+
+      // Keep close icon white on dark overlay regardless of header variant
+      &[aria-expanded="true"] {
+        color: white;
+      }
     }
   }
 </style>

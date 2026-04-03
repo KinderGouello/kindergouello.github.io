@@ -1,0 +1,550 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import { services } from '@data/en/services';
+
+const title = "Strategic Engineering Solutions | Gouello Consulting";
+const description = services.hero.description;
+---
+
+<BaseLayout title={title} description={description}>
+  <Header />
+  <main>
+    <!-- Hero Section -->
+    <section class="services-hero">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span class="eyebrow-text">{services.hero.eyebrow}</span>
+          </div>
+          <h1 class="hero-headline">
+            Strategic<br/>
+            Engineering<br/>
+            <span class="headline-accent">Solutions.</span>
+          </h1>
+          <p class="hero-description">{services.hero.description}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="services-grid-section">
+      <div class="services-container">
+        <div class="services-grid">
+          {services.offerings.map((service) => (
+            <div class="service-card">
+              <div class="service-content">
+                <span class="service-number">{service.number}</span>
+                <h3 class="service-title">{service.title}</h3>
+
+                <div class="service-details">
+                  <div class="detail-block">
+                    <p class="detail-label">The Problem</p>
+                    <p class="detail-text">{service.problem}</p>
+                  </div>
+                  <div class="detail-block">
+                    <p class="detail-label">The Solution</p>
+                    <p class="detail-text">{service.solution}</p>
+                  </div>
+                </div>
+
+                <ul class="deliverables-list">
+                  {service.deliverables.map((item) => (
+                    <li class="deliverable-item">
+                      <span class="material-symbols-outlined check-icon">check_circle</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <a href={service.cta.href} class="service-cta">
+                <span>{service.cta.text}</span>
+                <span class="material-symbols-outlined arrow-icon">arrow_forward</span>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology -->
+    <section class="methodology-section">
+      <div class="methodology-container">
+        <div class="methodology-header">
+          <span class="methodology-subtitle">{services.methodology.subtitle}</span>
+          <h2 class="methodology-title">{services.methodology.title}</h2>
+        </div>
+        <div class="methodology-grid">
+          {services.methodology.steps.map((step) => (
+            <div class="methodology-step">
+              <span class="step-number">{step.number}</span>
+              <h3 class="step-title">{step.title}</h3>
+              <p class="step-description">{step.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark CTA -->
+    <section class="services-cta-dark">
+      <div class="cta-container">
+        <h2 class="cta-title">{services.cta.title}</h2>
+        <p class="cta-description">{services.cta.description}</p>
+        <div class="cta-buttons">
+          <a href={services.cta.primaryCta.href} class="cta-primary">{services.cta.primaryCta.text}</a>
+          <a href={services.cta.secondaryCta.href} class="cta-secondary">{services.cta.secondaryCta.text}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+
+  // Hero Section
+  .services-hero {
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: $color-surface;
+    border-bottom: 1px solid $color-surface-container;
+    background-image:
+      linear-gradient(to right, rgba($color-outline, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba($color-outline, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .hero-container {
+    max-width: $max-width-wide;
+    margin: 0 auto;
+    padding: calc($space-20 + 80px) $margin-page $space-20;
+    width: 100%;
+  }
+
+  .hero-content {
+    max-width: 800px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    margin-bottom: $space-6;
+  }
+
+  .eyebrow-line {
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background-color: $color-primary;
+  }
+
+  .eyebrow-text {
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    color: $color-primary;
+  }
+
+  .hero-headline {
+    font-family: $font-headline;
+    font-size: clamp($text-5xl, 10vw, $text-7xl);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: $letter-spacing-tight;
+    color: $color-text-primary;
+    margin-bottom: $space-8;
+  }
+
+  .headline-accent {
+    color: $color-primary;
+  }
+
+  .hero-description {
+    font-size: $text-xl;
+    line-height: 1.6;
+    color: $color-text-secondary;
+    max-width: 36rem;
+  }
+
+  // Services Grid
+  .services-grid-section {
+    padding: $space-20 $margin-page;
+    background-color: $color-surface-container-low;
+  }
+
+  .services-container {
+    max-width: $max-width-wide;
+    margin: 0 auto;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-8;
+
+    @media (max-width: $bp-desktop) {
+      grid-template-columns: 1fr;
+      gap: $space-6;
+    }
+  }
+
+  .service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: $space-10;
+    background-color: $color-surface-container-lowest;
+    border-radius: 0;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+    transition: all $duration-slow $ease-smooth;
+    overflow: hidden;
+
+    &:hover {
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+      transform: translateY(-4px);
+
+      .arrow-icon {
+        transform: translateX(4px);
+      }
+    }
+  }
+
+
+  .service-content {
+    flex: 1;
+  }
+
+  .service-number {
+    display: block;
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    color: $color-outline;
+    margin-bottom: $space-4;
+  }
+
+  .service-title {
+    font-family: $font-headline;
+    font-size: $text-3xl;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: $letter-spacing-tight;
+    color: $color-text-primary;
+    margin-bottom: $space-6;
+  }
+
+  .service-details {
+    padding-top: $space-4;
+    border-top: 1px solid $color-surface-container;
+    margin-bottom: $space-6;
+  }
+
+  .detail-block {
+    margin-bottom: $space-4;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .detail-label {
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    color: $color-primary;
+    margin-bottom: $space-1;
+  }
+
+  .detail-text {
+    font-size: $text-sm;
+    line-height: 1.6;
+    color: $color-text-secondary;
+  }
+
+  .deliverables-list {
+    list-style: none;
+    padding: 0;
+    margin: $space-6 0;
+  }
+
+  .deliverable-item {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-3;
+    font-size: $text-sm;
+    font-weight: 500;
+    color: $color-text-primary;
+    margin-bottom: $space-3;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .check-icon {
+    font-size: 1.125rem;
+    color: $color-primary;
+    flex-shrink: 0;
+    font-variation-settings: 'FILL' 1;
+  }
+
+  .service-cta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: $space-2;
+    width: 100%;
+    padding: $space-4;
+    margin-top: $space-8;
+    background-color: $color-primary;
+    color: white;
+    font-family: $font-headline;
+    font-size: $text-sm;
+    font-weight: 700;
+    letter-spacing: $letter-spacing-tight;
+    text-decoration: none;
+    border-radius: 0;
+    transition: all $duration-base $ease-smooth;
+
+    &:hover {
+      background-color: $color-primary-container;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  .arrow-icon {
+    font-size: 1rem;
+    transition: transform $duration-base;
+  }
+
+  // Methodology Section
+  .methodology-section {
+    padding: $space-20 $margin-page;
+    background-color: $color-surface;
+  }
+
+  .methodology-container {
+    max-width: $max-width-wide;
+    margin: 0 auto;
+  }
+
+  .methodology-header {
+    text-align: center;
+    margin-bottom: $space-16;
+  }
+
+  .methodology-subtitle {
+    display: block;
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    color: $color-primary;
+    margin-bottom: $space-3;
+  }
+
+  .methodology-title {
+    font-family: $font-headline;
+    font-size: clamp($text-4xl, 6vw, $text-5xl);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: $letter-spacing-tight;
+    color: $color-text-primary;
+  }
+
+  .methodology-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid $color-surface-container-high;
+
+    @media (max-width: $bp-desktop) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: $bp-tablet) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .methodology-step {
+    padding: $space-8 $space-6 $space-8 0;
+    border-right: 1px solid $color-surface-container-high;
+
+    &:last-child {
+      border-right: none;
+    }
+
+    @media (max-width: $bp-desktop) {
+      border-right: none;
+      border-bottom: 1px solid $color-surface-container-high;
+      padding: $space-8 0;
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+
+  .step-number {
+    display: block;
+    font-family: $font-headline;
+    font-size: $text-4xl;
+    font-weight: 800;
+    color: $color-primary;
+    opacity: 0.3;
+    margin-bottom: $space-3;
+  }
+
+  .step-title {
+    font-family: $font-headline;
+    font-size: $text-2xl;
+    font-weight: 700;
+    line-height: 1.3;
+    color: $color-text-primary;
+    margin-bottom: $space-3;
+  }
+
+  .step-description {
+    font-size: $text-sm;
+    line-height: 1.6;
+    color: $color-text-secondary;
+  }
+
+  // Dark CTA Section
+  .services-cta-dark {
+    position: relative;
+    padding: $space-20 $margin-page;
+    background-color: #0d0d0d;
+    color: white;
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.1;
+    }
+  }
+
+  .cta-container {
+    position: relative;
+    z-index: 10;
+    max-width: $max-width-content;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .cta-title {
+    font-family: $font-headline;
+    font-size: clamp($text-3xl, 5vw, $text-4xl);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: $letter-spacing-tight;
+    color: white;
+    margin-bottom: $space-6;
+  }
+
+  .cta-description {
+    font-size: $text-lg;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 36rem;
+    margin: 0 auto $space-10;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: $space-4;
+    flex-wrap: wrap;
+  }
+
+  .cta-primary,
+  .cta-secondary {
+    display: inline-block;
+    padding: $space-4 $space-8;
+    font-family: $font-headline;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    text-decoration: none;
+    border-radius: 0;
+    transition: all $duration-base $ease-smooth;
+  }
+
+  .cta-primary {
+    background-color: $color-primary;
+    color: white;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+
+    &:hover {
+      background-color: $color-primary-container;
+      transform: scale(1.05);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  .cta-secondary {
+    background-color: transparent;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.6);
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  @media (max-width: $bp-tablet) {
+    .services-hero {
+      min-height: 400px;
+    }
+
+    .hero-container {
+      padding: $space-16 $space-4;
+    }
+
+    .services-grid-section,
+    .methodology-section,
+    .services-cta-dark {
+      padding: $space-16 $space-4;
+    }
+
+    .service-card {
+      padding: $space-6;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>

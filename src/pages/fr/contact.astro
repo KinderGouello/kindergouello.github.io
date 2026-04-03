@@ -1,0 +1,543 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import { contact } from '@data/fr/contact';
+
+const title = "Contact | Consultation Ingénierie Stratégique";
+const description = contact.hero.description;
+---
+
+<BaseLayout title={title} description={description}>
+  <Header />
+  <main>
+    <!-- Hero Section -->
+    <section class="contact-hero">
+      <div class="hero-container">
+        <div class="hero-content">
+          <h1 class="hero-headline">
+            Initier une<br/>
+            Discussion <span class="headline-accent">Stratégique.</span>
+          </h1>
+          <p class="hero-description">{contact.hero.description}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Contact Section -->
+    <section class="contact-section">
+      <div class="contact-container">
+        <div class="contact-grid">
+          <!-- Left: Form -->
+          <div class="form-wrapper">
+            <form class="contact-form" action="mailto:contact@gouello.com" method="POST" enctype="text/plain">
+              <!-- Name Field -->
+              <div class="form-group">
+                <label for="name" class="form-label">{contact.form.fields.name.label}</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="form-input"
+                  placeholder={contact.form.fields.name.placeholder}
+                  maxlength="120"
+                  required
+                />
+              </div>
+
+              <!-- Email Field -->
+              <div class="form-group">
+                <label for="email" class="form-label">{contact.form.fields.email.label}</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-input"
+                  placeholder={contact.form.fields.email.placeholder}
+                  required
+                  autocomplete="email"
+                />
+              </div>
+
+              <!-- Company Size Field -->
+              <div class="form-group">
+                <label for="companySize" class="form-label">{contact.form.fields.companySize.label}</label>
+                <select id="companySize" name="companySize" class="form-select" required>
+                  <option value="" disabled selected>Sélectionner la taille…</option>
+                  {contact.form.fields.companySize.options.map((option) => (
+                    <option value={option}>{option}</option>
+                  ))}
+                </select>
+              </div>
+
+              <!-- Challenge Field -->
+              <div class="form-group">
+                <label for="challenge" class="form-label">{contact.form.fields.challenge.label}</label>
+                <textarea
+                  id="challenge"
+                  name="challenge"
+                  class="form-textarea"
+                  placeholder={contact.form.fields.challenge.placeholder}
+                  rows="4"
+                  maxlength="2000"
+                  required
+                ></textarea>
+              </div>
+
+              <!-- Timeline Field -->
+              <div class="form-group">
+                <label class="form-label">{contact.form.fields.timeline.label}</label>
+                <div class="timeline-options">
+                  {contact.form.fields.timeline.options.map((option) => (
+                    <label class="timeline-option">
+                      <input type="radio" name="timeline" value={option} class="timeline-radio" />
+                      <div class="timeline-button">
+                        <span>{option}</span>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="form-submit">
+                <span>{contact.form.submitButton}</span>
+                <span class="material-symbols-outlined arrow">arrow_forward</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Proof -->
+          <div class="proof-wrapper">
+            <!-- Next Steps -->
+            <div class="proof-section">
+              <h3 class="proof-title">{contact.proof.nextSteps.title}</h3>
+              <ol class="next-steps-list">
+                {contact.proof.nextSteps.steps.map((step, index) => (
+                  <li class="next-step">
+                    <span class="step-number">{String(index + 1).padStart(2, '0')}</span>
+                    <span class="step-text">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <!-- Direct Channels -->
+            <div class="proof-section">
+              <h3 class="proof-title">{contact.proof.directChannels.title}</h3>
+              <div class="channels-list">
+                <a href={`mailto:${contact.proof.directChannels.email}`} class="channel-link">
+                  <span class="material-symbols-outlined channel-icon">mail</span>
+                  <span>{contact.proof.directChannels.email}</span>
+                </a>
+                <a href={`https://${contact.proof.directChannels.linkedin}`} target="_blank" rel="noopener" class="channel-link">
+                  <span class="material-symbols-outlined channel-icon">link</span>
+                  <span>{contact.proof.directChannels.linkedin}</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Testimonial -->
+            <div class="proof-section">
+              <div class="testimonial-card">
+                <p class="testimonial-quote">"{contact.proof.testimonial.quote}"</p>
+                <div class="testimonial-attribution">
+                  <span class="attribution-author">{contact.proof.testimonial.author}</span>
+                  <span class="attribution-company">{contact.proof.testimonial.company}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+
+  // Hero Section
+  .contact-hero {
+    position: relative;
+    padding: $space-20 $margin-page;
+    padding-top: calc($space-20 + 80px); // Account for fixed header
+    background-image:
+      linear-gradient(to right, rgba($color-outline, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba($color-outline, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .hero-container {
+    max-width: $max-width-wide;
+    margin: 0 auto;
+  }
+
+  .hero-content {
+    max-width: 52rem;
+  }
+
+  .hero-headline {
+    font-family: $font-headline;
+    font-size: clamp($text-5xl, 10vw, $text-7xl);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: $letter-spacing-tight;
+    color: $color-text-primary;
+    margin-bottom: $space-8;
+  }
+
+  .headline-accent {
+    color: $color-primary;
+  }
+
+  .hero-description {
+    font-size: $text-xl;
+    line-height: 1.6;
+    color: $color-text-secondary;
+    max-width: 36rem;
+  }
+
+  // Contact Section
+  .contact-section {
+    padding: $space-20 $margin-page;
+    padding-bottom: $space-20;
+    background-color: $color-surface;
+    min-height: 600px;
+    background-image:
+      linear-gradient(to right, rgba($color-outline, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba($color-outline, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .contact-container {
+    max-width: $max-width-wide;
+    margin: 0 auto;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-20;
+    align-items: start;
+
+    @media (max-width: $bp-desktop) {
+      grid-template-columns: 1fr;
+      gap: $space-12;
+    }
+  }
+
+  // Form
+  .form-wrapper {
+    position: relative;
+    padding: $space-12;
+    background-color: $color-surface-container-lowest;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba($color-outline-variant, 0.2);
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: $color-primary;
+    }
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: $space-10;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-label {
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    color: $color-text-secondary;
+    margin-bottom: $space-2;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid $color-outline-variant;
+    font-family: $font-body;
+    font-size: $text-lg;
+    color: $color-text-primary;
+    padding: $space-3 0;
+    transition: border-color $duration-base $ease-smooth;
+
+    &:focus-visible {
+      outline: none;
+      border-bottom-color: $color-primary;
+    }
+
+    &::placeholder {
+      color: $color-outline;
+    }
+  }
+
+  .form-group:has(select) {
+    position: relative;
+
+    &::after {
+      content: 'expand_more';
+      font-family: 'Material Symbols Outlined';
+      font-size: 1.25rem;
+      color: $color-text-secondary;
+      position: absolute;
+      right: $space-1;
+      bottom: $space-3;
+      pointer-events: none;
+    }
+  }
+
+  .form-select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: $space-8;
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 6rem;
+  }
+
+  .timeline-options {
+    display: flex;
+    gap: $space-4;
+    padding-top: $space-2;
+  }
+
+  .timeline-option {
+    flex: 1;
+    cursor: pointer;
+  }
+
+  .timeline-radio {
+    display: none;
+
+    &:checked + .timeline-button {
+      background-color: $color-primary;
+      border-color: $color-primary;
+      color: white;
+    }
+  }
+
+  .timeline-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space-4;
+    border: 2px solid $color-outline-variant;
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-tight;
+    text-align: center;
+    color: $color-text-primary;
+    transition: all $duration-base $ease-smooth;
+
+    &:hover {
+      border-color: $color-primary;
+      background-color: rgba($color-primary, 0.05);
+    }
+  }
+
+  .form-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-3;
+    width: 100%;
+    padding: $space-6 $space-8;
+    background-color: $color-primary;
+    color: white;
+    font-family: $font-headline;
+    font-size: $text-sm;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: all $duration-base $ease-smooth;
+
+    &:hover {
+      background-color: $color-primary-container;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+
+      .arrow {
+        transform: translateX(6px);
+      }
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    .arrow {
+      font-size: 1.125rem;
+      transition: transform $duration-base cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
+  // Proof Section
+  .proof-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: $space-10;
+  }
+
+  .proof-section {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+  }
+
+  .proof-title {
+    font-family: $font-headline;
+    font-size: $text-2xl;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: $letter-spacing-tight;
+    color: $color-text-primary;
+  }
+
+  .next-steps-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  .next-step {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-4;
+  }
+
+  .step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    background-color: $color-surface-container;
+    font-family: $font-headline;
+    font-size: $text-sm;
+    font-weight: 700;
+    color: $color-primary;
+  }
+
+  .step-text {
+    flex: 1;
+    font-size: $text-base;
+    line-height: 1.6;
+    color: $color-text-secondary;
+    padding-top: 0.25rem;
+  }
+
+  .channels-list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  .channel-link {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    font-size: $text-base;
+    color: $color-primary;
+    text-decoration: none;
+    transition: color $duration-base $ease-smooth;
+
+    &:hover {
+      color: $color-primary-container;
+
+      .channel-icon {
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  .channel-icon {
+    font-size: 1.5rem;
+    transition: transform $duration-base;
+  }
+
+  .testimonial-card {
+    padding: $space-8;
+    background-color: $color-surface-container-low;
+    border-left: 4px solid $color-primary;
+  }
+
+  .testimonial-quote {
+    font-size: $text-base;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.6;
+    color: $color-text-primary;
+    margin-bottom: $space-4;
+  }
+
+  .testimonial-attribution {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  .attribution-author {
+    font-family: $font-label;
+    font-size: $text-sm;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  .attribution-company {
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    color: $color-primary;
+  }
+
+  @media (max-width: $bp-tablet) {
+    .contact-hero {
+      padding: $space-16 $space-4;
+      padding-top: calc($space-16 + 80px);
+    }
+
+    .contact-section {
+      padding: $space-16 $space-4;
+    }
+
+    .form-wrapper {
+      padding: $space-8;
+    }
+
+    .timeline-options {
+      flex-direction: column;
+    }
+  }
+</style>

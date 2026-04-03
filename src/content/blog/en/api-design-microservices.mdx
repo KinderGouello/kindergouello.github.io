@@ -1,0 +1,225 @@
+---
+title: "API Design for Microservices: Stability in a Distributed World"
+description: "APIs are contracts, not just endpoints. Learn how to design stable, evolvable APIs in microservice environments that external clients can depend on."
+publishDate: 2026-03-14
+category: "engineering"
+tags: ["API", "microservices", "design", "integration"]
+lang: "en"
+featured: false
+draft: false
+---
+
+In a microservice architecture, your APIs become contracts that outlive any single service implementation. Break that contract carelessly, and you break every client depending on you. Design that contract well, and you enable clients to integrate confidently while you evolve your internal architecture freely.
+
+At ConsenSys/Covantis, I led the design of a public API layer for a commodities trading platform built on microservices. Our internal services evolved rapidly—features changed, data models refactored, services split and merged. But external clients needed stability. The API layer was where those competing needs met.
+
+This is what I learned about designing APIs that serve both stability and evolution in distributed systems.
+
+## APIs Are Contracts, Not Just Endpoints
+
+The fundamental shift in microservice API design is thinking about APIs as durable contracts rather than convenient ways to expose functionality.
+
+When you design a traditional monolithic API, you can usually change it and redeploy. When you design a microservice API that external clients consume, you're making a commitment. Those clients may take months to update. They may be maintained by different organizations. Some may be third-party integrations you don't even know about.
+
+This means your API design decisions have long-term consequences. What seems like a minor response format change to you is a breaking change that cascades through multiple client systems.
+
+### Backward Compatibility Over Convenience
+
+The cardinal rule of API evolution in microservices: backward compatibility is not optional.
+
+Every change must answer the question: "Will existing clients continue to work unchanged?" If the answer is no, you're introducing a breaking change and need versioning.
+
+At Covantis, we faced this constantly. Product wanted new fields in responses. Engineering wanted to rename fields for clarity. Operations wanted to change error response formats for consistency. Each request was evaluated through the lens: "Does this break existing clients?"
+
+Most of the time, the answer was additive changes: new optional fields, new endpoints, expanded responses. Breaking changes were rare and required versioning.
+
+### Design for Change from the Start
+
+Don't wait until you need to change an API to think about evolvability. Design for change from day one.
+
+This means:
+- **Flexible response formats**: Return objects, not primitives, so you can add fields without breaking changes
+- **Optional fields as the default**: Make fields optional unless they're truly required
+- **Explicit error codes**: Use structured error responses with machine-readable codes, not just HTTP status codes
+- **Versioning strategy upfront**: Decide how you'll version before you ship V1
+
+These decisions are harder to retrofit than to build in from the start.
+
+## Design Principles for Stable APIs
+
+Let's get specific about what stable, evolvable API design looks like in practice.
+
+### 1. Backward Compatibility Through Additive Changes
+
+The safest way to evolve an API is through additive changes: new fields, new endpoints, new optional parameters. Existing clients ignore what they don't understand; new clients use new capabilities.
+
+At Covantis, when we needed to add trade settlement metadata, we didn't change the existing `trade` object. We added a new optional `settlement` field. Old clients ignored it. New clients used it. No breaking change.
+
+**Good (additive)**:
+```json
+{
+  "tradeId": "123",
+  "amount": 1000,
+  "settlement": {  // New field, existing clients ignore
+    "status": "pending",
+    "date": "2026-03-20"
+  }
+}
+```
+
+**Bad (breaking)**:
+```json
+{
+  "id": "123",  // Renamed field breaks existing clients
+  "amount": 1000
+}
+```
+
+### 2. Clear Versioning Strategies
+
+Eventually, you need breaking changes. When you do, version explicitly.
+
+We used URL versioning at Covantis: `/v1/trades`, `/v2/trades`. Not because it's the only valid approach, but because it's explicit and clients can't accidentally call the wrong version.
+
+Other valid approaches include header-based versioning or content negotiation. The key is consistency: pick one approach and use it everywhere.
+
+**Version transition strategy**:
+- Announce deprecation timeline when releasing new version (we gave 12 months)
+- Run both versions in parallel during transition
+- Monitor v1 usage to know when clients have migrated
+- Only sunset old version after usage drops to zero (or near-zero with communication)
+
+### 3. Idempotency for Resilience
+
+In distributed systems, retries happen. Network fails, timeouts occur, clients retry operations. Your API needs to handle this gracefully.
+
+Idempotency means the same operation called multiple times produces the same result. For GET requests, this is natural. For POST/PUT/DELETE, it requires thought.
+
+We used idempotency keys for critical operations:
+```http
+POST /v1/trades
+Idempotency-Key: <uuid>
+
+{
+  "amount": 1000,
+  "commodity": "wheat"
+}
+```
+
+If the client retries with the same idempotency key, the API returns the original result without creating duplicate trades. This prevented scenarios where network failures led to double-posting transactions.
+
+Implementation: store idempotency keys with operation results, return cached result for repeated keys, expire keys after 24 hours.
+
+## Documentation as a First-Class Concern
+
+Good API documentation isn't a nice-to-have. In microservice environments, it's essential infrastructure.
+
+### OpenAPI/Swagger for Discoverability
+
+We documented all Covantis APIs using OpenAPI (Swagger). Not just for documentation websites, but as the source of truth for API contracts.
+
+**Benefits**:
+- **Client code generation**: Clients could generate typed API clients from our spec
+- **Contract testing**: We could validate responses against schema automatically
+- **Version comparison**: Tooling could diff V1 and V2 specs to identify breaking changes
+- **Interactive documentation**: Developers could test APIs directly from the docs
+
+The key is treating the OpenAPI spec as code: versioned, reviewed, and tested just like application code.
+
+### Examples and Error Scenarios
+
+Every endpoint needs:
+- **Happy path examples**: What does success look like?
+- **Error examples**: What error codes can occur and why?
+- **Edge case documentation**: What happens with empty arrays, null fields, boundary values?
+
+At Covantis, we learned this lesson when clients kept mishandling pagination. We'd documented the pagination API, but not the edge case of "no results." Clients assumed empty results meant errors. We added explicit documentation and examples for empty result sets, and support tickets dropped.
+
+### Client SDKs When Appropriate
+
+For complex APIs or high-value clients, provide SDKs in common languages. SDKs abstract API details and provide typed, idiomatic interfaces.
+
+We provided TypeScript and Python SDKs for Covantis. This reduced integration time for new clients from weeks to days and reduced support burden—clients weren't making basic mistakes in API calls.
+
+Trade-off: SDKs are maintenance overhead. Only provide them if the investment pays off through reduced client integration friction or fewer support tickets.
+
+## Aggregation Patterns for Client Needs
+
+Internal microservice boundaries rarely align with external client needs. Clients don't want to call ten services to get one view; they want composed data in single requests.
+
+### Backend for Frontend (BFF) Pattern
+
+The BFF pattern places an API layer between clients and microservices, composing backend calls into client-specific responses.
+
+At Covantis, our BFF for the trading UI aggregated data from:
+- Trade service (trade details)
+- Pricing service (current market prices)
+- Settlement service (settlement status)
+- User service (trader identity)
+
+The BFF made four backend calls but returned one response shaped for the UI's needs. This kept internal services focused on their domains while giving clients efficient, tailored APIs.
+
+### GraphQL vs REST Trade-Offs
+
+We evaluated GraphQL for the public API. It offers flexibility: clients query exactly what they need, and the API composes responses.
+
+We chose REST anyway. Why?
+- **Simpler client integration**: REST is universally understood
+- **Easier caching**: HTTP caching works out of the box with REST
+- **Predictable performance**: REST endpoints have known costs; GraphQL queries can be arbitrarily expensive
+- **Smaller surface area for abuse**: Clients can't write queries that bring down your backend
+
+GraphQL has real benefits, but in our context, REST's simplicity and operational characteristics won.
+
+### Proxy Layers for Legacy Integration
+
+Sometimes you need to expose old systems through modern APIs. Proxy layers translate between old and new.
+
+At Covantis, we had a legacy PHP system that needed to participate in the public API. Rather than expose it directly, we built a proxy service that:
+- Presented a modern REST API externally
+- Translated to legacy RPC calls internally
+- Handled authentication and rate limiting
+- Provided caching to protect the legacy system
+
+This gave us control over the external contract while protecting a fragile legacy system from direct external access.
+
+## The Covantis Public API: A Real Example
+
+Let me make this concrete with how we designed Covantis's public API.
+
+**Context**: Commodities trading platform with external clients (brokers, logistics partners, analytics firms) needing stable integration points while internal microservices evolved rapidly.
+
+**Challenges**:
+- Internal services changed frequently—features, data models, service boundaries
+- External clients couldn't update frequently—integration cycles took months
+- Multi-tenant environment—different clients had different access levels
+- Regulatory requirements—audit trails and data privacy
+
+**Solution**: Public API layer that:
+
+1. **Aggregated internal services**: Clients called one API; we composed from multiple internal services
+2. **Versioned explicitly**: `/v1` endpoints with clear deprecation policy
+3. **Used API keys and rate limiting**: Protected backend services from abuse
+4. **Documented with OpenAPI**: Generated client SDKs and interactive docs
+5. **Implemented idempotency**: Critical operations (trades, settlements) used idempotency keys
+6. **Provided webhooks**: Clients subscribed to events rather than polling
+
+**Results**:
+- **Stable contracts**: Zero breaking changes to v1 API during 18-month period
+- **Faster client integration**: SDK and documentation reduced onboarding from weeks to days
+- **Reduced support burden**: Clear documentation and error messages meant fewer support tickets
+- **Internal evolution freedom**: We refactored internal services without impacting clients
+
+The API layer wasn't just technical infrastructure—it was a product that enabled business relationships.
+
+## Conclusion: Good API Design is Empathy for Future Consumers
+
+Designing APIs for microservices is designing for the long term. Your API will outlive your implementation. Clients will depend on it. Future maintainers will need to evolve it.
+
+The best API design starts with empathy: What does the client need? How will they use this? What will confuse them? What changes will we need to make, and how can we make those changes without breaking existing integrations?
+
+Backward compatibility, clear versioning, idempotency, excellent documentation, and thoughtful aggregation patterns aren't just best practices—they're how you build APIs that clients can depend on while you retain the freedom to evolve your internal architecture.
+
+That's the promise of good API design in a distributed world: stability for clients, flexibility for you. Get it right, and your API becomes infrastructure others build on. Get it wrong, and it becomes a support nightmare that constrains your evolution.
+
+Choose carefully. Your future self—and your future clients—will thank you.

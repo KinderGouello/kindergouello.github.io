@@ -1,0 +1,203 @@
+---
+title: "Testing Strategies That Actually Work"
+description: "Testing is about confidence, not coverage percentages. Learn pragmatic testing strategies that accelerate delivery rather than slow it down."
+publishDate: 2026-03-10
+category: "engineering"
+tags: ["testing", "quality", "CI/CD", "pragmatism"]
+lang: "en"
+featured: false
+draft: false
+---
+
+Testing has a reputation for slowing teams down. Tests that break for no reason. Coverage metrics that become goals rather than guidelines. Endless debates about whether a test should be unit, integration, or end-to-end. Teams that spend more time maintaining tests than writing features.
+
+But I've also worked with teams where testing accelerated delivery. Where tests gave developers confidence to refactor aggressively. Where bugs caught in tests cost minutes instead of the hours or days they'd cost in production.
+
+The difference isn't the quantity of tests—it's the strategy. Testing should create confidence and speed, not bureaucracy. Here's what that looks like in practice.
+
+## Testing is About Confidence, Not Coverage
+
+The first mindset shift: stop optimizing for coverage percentage. 100% code coverage is a vanity metric that tells you nothing about whether your application actually works.
+
+### Coverage Measures Activity, Not Confidence
+
+A test that calls every line of code but makes no assertions has perfect coverage and zero value. A well-designed test suite that covers 70% of your code might give you far more confidence than a poorly-designed suite covering 100%.
+
+At Aramisauto, we inherited a codebase with 90% test coverage and frequent production bugs. The tests existed, but they tested implementation details rather than behavior. When we refactored, tests broke even though behavior was unchanged. When bugs occurred, tests passed even though the application was broken.
+
+We reduced coverage to 75% but rewrote tests to focus on behavior and business logic. Production bugs dropped significantly. Coverage went down; confidence went up.
+
+### The Right Metric is "Can I Deploy with Confidence?"
+
+Instead of asking "What's our coverage percentage?", ask "If this passes CI, am I confident deploying to production?"
+
+If the answer is yes, your tests are sufficient—regardless of the coverage number. If the answer is no, more tests won't help unless they're the right tests.
+
+The right tests give you confidence to deploy. Everything else is noise.
+
+## The Testing Pyramid in Practice
+
+The testing pyramid is a useful mental model: lots of fast unit tests, fewer integration tests, even fewer end-to-end tests. But in practice, many teams build an inverted pyramid without realizing it.
+
+### Why the Pyramid Often Inverts
+
+Teams start with end-to-end tests because they're closest to real user behavior. You spin up your full application, click through a workflow, and verify it works. It feels comprehensive.
+
+But E2E tests are slow, flaky, and expensive to maintain. As you add more, your CI pipeline slows from minutes to hours. Tests start failing intermittently due to timing issues, test data conflicts, or environment instability. Developers stop trusting them.
+
+Before long, you have an inverted pyramid: lots of slow, flaky E2E tests, not enough fast, reliable unit tests. Velocity grinds to a halt.
+
+### How to Keep the Pyramid Right-Side Up
+
+**Unit tests (base of pyramid)**: Test business logic and edge cases in isolation. These should be fast (milliseconds), deterministic, and independent. No databases, no network calls, no external dependencies.
+
+At Aramisauto, we wrote unit tests for:
+- Business logic (pricing calculations, eligibility rules, state machines)
+- Edge cases (null inputs, boundary values, invalid states)
+- Complex algorithms that needed confidence
+
+These tests ran in seconds and caught most bugs early.
+
+**Integration tests (middle of pyramid)**: Test how components interact. Database queries, API endpoints, message queue handlers. These use real infrastructure (often via Docker) but in isolated test environments.
+
+We wrote integration tests for:
+- Database queries (do they return the right data?)
+- API endpoints (do request/response cycles work?)
+- Service boundaries (does ServiceA correctly call ServiceB?)
+
+These tests ran in minutes and caught integration issues.
+
+**End-to-end tests (top of pyramid)**: Test critical user journeys through the entire system. These are expensive, so be selective. Only test paths that would be catastrophic if broken.
+
+We wrote E2E tests for:
+- New user signup and first purchase
+- Quote-to-contract conversion (core business flow)
+- Payment processing (must never break)
+
+We had fewer than 10 E2E tests. They ran in CI but not on every commit—only before releases.
+
+The result: CI ran in under 10 minutes, caught most bugs, and developers trusted it.
+
+## What to Test (and What to Skip)
+
+Not everything deserves a test. Strategic testing means choosing what to test based on value and risk, not completeness.
+
+### Test Behavior, Not Implementation
+
+The most common testing mistake is testing implementation details rather than behavior.
+
+**Bad (implementation-focused)**:
+```javascript
+test('should call userRepository.findById', () => {
+  const mockRepo = jest.fn();
+  service.getUser(123);
+  expect(mockRepo).toHaveBeenCalledWith(123);
+});
+```
+
+This test breaks when you refactor the service, even if behavior is unchanged. It tests how code works, not what it does.
+
+**Good (behavior-focused)**:
+```javascript
+test('should return user data when user exists', async () => {
+  const user = await service.getUser(123);
+  expect(user).toEqual({ id: 123, name: 'Alice' });
+});
+```
+
+This test passes as long as the public interface works, regardless of internal changes.
+
+### Focus on Business-Critical Paths
+
+Not all code is equally important. Prioritize tests for:
+- Business logic that directly affects revenue or user experience
+- Security-critical code (authentication, authorization, data handling)
+- Complex algorithms where bugs are likely and costly
+- Code that changes frequently
+
+Skip or minimize tests for:
+- Trivial getters/setters
+- Framework boilerplate
+- UI styling and layout (unless it's business-critical)
+- Stable, unchanging code
+
+At Aramisauto, our funding calculation logic got extensive unit tests because errors meant incorrect quotes and lost revenue. Our admin UI got minimal tests because bugs were low-impact and easy to fix.
+
+### Accept That 100% Coverage is a Waste
+
+Chasing 100% coverage means testing trivial code just to hit a number. That time would be better spent on:
+- More tests for complex, risky code
+- Actually fixing bugs
+- Building features
+
+We set our coverage target at 75% with explicit exceptions for trivial code. This gave us confidence without wasting time on pointless tests.
+
+## CI/CD Integration: Testing as a Deployment Gate
+
+Tests only create value if they're integrated into your deployment pipeline and actually prevent bad code from reaching production.
+
+### Fast Feedback Loops
+
+The faster tests run, the more often developers run them, the more bugs get caught early. Optimize for speed.
+
+At Aramisauto, we structured CI to give feedback in stages:
+1. **Lint and type-check** (30 seconds): Catch style and type errors
+2. **Unit tests** (2 minutes): Catch logic errors
+3. **Integration tests** (5 minutes): Catch component interaction errors
+4. **E2E tests** (15 minutes, only on release branches): Catch critical workflow errors
+
+If step 1 failed, we knew in 30 seconds. If step 2 failed, we knew in 2 minutes. We didn't wait 15 minutes for E2E tests to tell us we had a linting error.
+
+### Flaky Test Management
+
+Flaky tests—tests that sometimes pass, sometimes fail—are worse than no tests. They destroy trust. When tests fail randomly, developers stop believing them and start ignoring failures.
+
+Our approach to flaky tests:
+1. **Zero tolerance**: If a test is flaky, it gets immediate attention
+2. **Quarantine quickly**: Flaky tests get marked as "skip" until fixed—better to acknowledge the flakiness than pretend it doesn't exist
+3. **Fix or delete**: If a flaky test can't be fixed within a sprint, delete it—a flaky test provides negative value
+
+We tracked flaky tests in a dedicated backlog and treated them as high-priority bugs. Within three months, we eliminated flakiness almost entirely.
+
+### Performance Testing in Pipelines
+
+Performance regressions are bugs too. We integrated performance tests into CI:
+- **Load tests** for critical endpoints: Ensure they handle expected traffic
+- **Database query analysis**: Flag queries that become slow after changes
+- **Bundle size checks**: Fail CI if JavaScript bundle grows beyond threshold
+
+These weren't comprehensive performance tests, but they caught obvious regressions before production.
+
+## Real Example: Aramisauto Quality Improvements
+
+At Aramisauto, we inherited a codebase with testing problems:
+- 90% coverage but frequent production bugs
+- Slow, flaky tests that developers didn't trust
+- No clear testing strategy—tests were written reactively after bugs occurred
+
+We implemented a pragmatic testing strategy:
+
+**Changes We Made**:
+1. Focused on business logic testing, not coverage metrics
+2. Rewrote flaky tests to be deterministic or deleted them
+3. Introduced Docker-based integration testing for database code
+4. Limited E2E tests to critical user paths only
+5. Made test failures block PRs—no merging without green CI
+
+**Results**:
+- Production bugs reduced by ~60% within six months
+- CI runtime improved from 30 minutes to under 10 minutes
+- Developer trust in tests increased significantly (measured by surveys)
+- Code quality improved with SonarQube integration catching maintainability issues
+
+The key wasn't more tests—it was better tests and a clear strategy.
+
+## Conclusion: Testing is a Tool for Velocity, Not Bureaucracy
+
+The best testing strategies accelerate delivery. They give developers confidence to refactor, deploy, and move fast. The worst strategies slow teams down with maintenance burden, false positives, and pointless coverage targets.
+
+Test for confidence, not coverage. Focus on behavior, not implementation. Prioritize business-critical paths. Integrate tests into CI for fast feedback. Fix or delete flaky tests immediately.
+
+Done right, testing is how you move fast sustainably. Done wrong, it's bureaucracy that slows you down while bugs still reach production.
+
+The difference is strategy, not effort. Choose wisely.

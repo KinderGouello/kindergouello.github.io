@@ -1,0 +1,242 @@
+---
+interface Problem {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  icon: string;
+}
+
+interface Testimonial {
+  quote: string;
+  attribution: string;
+}
+
+interface Props {
+  sectionTitle: string;
+  introduction: string;
+  testimonial?: Testimonial;
+  problems: Problem[];
+}
+
+const { sectionTitle, introduction, testimonial, problems } = Astro.props;
+
+// Split title for accent on last words
+const titleParts = sectionTitle.split(' ');
+const lastTwoWords = titleParts.slice(-2).join(' ');
+const mainTitle = titleParts.slice(0, -2).join(' ');
+---
+
+<section class="expensive-problems">
+  <div class="problems-container">
+    <div class="problems-intro">
+      <h2 class="section-title-monolith">
+        {mainTitle} <br/>
+        <span class="title-accent">{lastTwoWords}</span>
+      </h2>
+      <p class="section-intro-text">{introduction}</p>
+
+      {testimonial && (
+        <div class="testimonial-block">
+          <p class="testimonial-quote">"{testimonial.quote}"</p>
+          <p class="testimonial-attribution">{testimonial.attribution}</p>
+        </div>
+      )}
+    </div>
+
+    <div class="problems-grid">
+      {problems.map((problem) => (
+        <div class="problem-card">
+          <div class="problem-content">
+            <div class="problem-header">
+              <div class="problem-text">
+                <span class="problem-number">{problem.number}</span>
+                <h3 class="problem-title">{problem.title}</h3>
+                <p class="problem-description">{problem.description}</p>
+              </div>
+              <span class="material-symbols-outlined problem-icon">{problem.icon}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+
+  .expensive-problems {
+    padding: $space-20 $margin-page;
+    background-color: $color-surface;
+    overflow: hidden;
+  }
+
+  .problems-container {
+    max-width: $max-width-wide;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: $space-20;
+
+    @media (max-width: $bp-desktop) {
+      grid-template-columns: 1fr;
+      gap: $space-12;
+    }
+  }
+
+  .problems-intro {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+  }
+
+  .section-title-monolith {
+    font-family: $font-headline;
+    font-size: $text-4xl;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: $letter-spacing-tight;
+    color: $color-text-primary;
+    margin-bottom: $space-6;
+  }
+
+  .title-accent {
+    color: $color-primary;
+  }
+
+  .section-intro-text {
+    font-size: $text-base;
+    line-height: 1.7;
+    color: $color-text-secondary;
+  }
+
+  .testimonial-block {
+    margin-top: $space-12;
+    padding: $space-8;
+    background-color: rgba($color-surface-container-highest, 0.5);
+    border-left: 4px solid $color-primary;
+  }
+
+  .testimonial-quote {
+    font-size: $text-base;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.6;
+    color: $color-text-primary;
+    margin-bottom: $space-4;
+  }
+
+  .testimonial-attribution {
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    color: $color-primary;
+  }
+
+  .problems-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px; // Minimal gap for tonal separation
+  }
+
+  .problem-card {
+    padding: $space-10;
+    background-color: $color-surface-container-lowest;
+    border-bottom: 1px solid rgba($color-outline-variant, 0.3);
+    transition: all $duration-base $ease-smooth;
+
+    &:hover {
+      background-color: $color-surface-container-lowest;
+      transform: translateX(4px);
+
+      .problem-icon {
+        color: $color-primary;
+      }
+
+      .problem-title {
+        color: $color-primary;
+      }
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .problem-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: $space-6;
+  }
+
+  .problem-text {
+    flex: 1;
+  }
+
+  .problem-number {
+    display: block;
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    color: $color-primary;
+    margin-bottom: $space-4;
+  }
+
+  .problem-title {
+    font-family: $font-headline;
+    font-size: $text-3xl;
+    font-weight: 700;
+    line-height: 1.2;
+    color: $color-text-primary;
+    margin-bottom: $space-4;
+    transition: color $duration-base;
+  }
+
+  .problem-description {
+    font-size: $text-base;
+    line-height: 1.7;
+    color: $color-text-secondary;
+    max-width: 32rem;
+  }
+
+  .problem-icon {
+    flex-shrink: 0;
+    font-size: 2.5rem;
+    color: $color-outline;
+    transition: color $duration-base;
+  }
+
+  @media (max-width: $bp-tablet) {
+    .expensive-problems {
+      padding: $space-16 $space-4;
+    }
+
+    .section-title-monolith {
+      font-size: $text-3xl;
+    }
+
+    .problem-card {
+      padding: $space-6;
+    }
+
+    .problem-header {
+      flex-direction: column-reverse;
+      gap: $space-4;
+    }
+
+    .problem-icon {
+      font-size: 2rem;
+      align-self: flex-end;
+    }
+
+    .problem-title {
+      font-size: $text-2xl;
+    }
+  }
+</style>

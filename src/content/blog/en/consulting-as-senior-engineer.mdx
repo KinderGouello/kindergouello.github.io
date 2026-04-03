@@ -1,0 +1,145 @@
+---
+title: "Consulting as a Senior Engineer: What I Wish I'd Known"
+description: "Transitioning from employee to consultant changes more than your employment status. Learn what's different, what clients actually need, and how to build trust as an engineering consultant."
+publishDate: 2026-03-12
+category: "consulting"
+tags: ["consulting", "freelancing", "career", "business"]
+lang: "en"
+featured: true
+draft: false
+---
+
+The transition from senior engineer to engineering consultant looks deceptively simple. You're still writing code, reviewing architecture, and solving technical problems. Your title changes, your employment structure changes, but the work feels similar.
+
+Then you start, and you realize everything is different.
+
+After several years consulting through Gouello Consulting and working with clients from Louis Vuitton to ConsenSys to mobility and healthcare companies, I've learned that consulting success has less to do with technical skills and more to do with understanding what clients actually need—and it's not always what they ask for.
+
+Here's what I wish someone had told me before I started.
+
+## What's Different: More Than Employment Status
+
+The most obvious difference is contractual: you're not an employee. But the real differences run deeper.
+
+### You're Solving Organizational Problems, Not Just Technical Ones
+
+As an employee, you solve technical problems within a known organizational context. As a consultant, you solve organizational problems that manifest as technical issues.
+
+A client might say "We need to migrate to microservices" when the real problem is "Our teams can't deploy independently and it's slowing us down." Your job isn't just to architect microservices—it's to understand whether microservices solve their actual problem, or whether simpler organizational changes would work better.
+
+This means spending time on diagnosis, not just solutions. The best consultants are comfortable saying "The problem you described isn't the problem you have."
+
+### Communication Becomes 50% of the Job
+
+As an employee, much communication happens through context. You attend standups, sit in the same office (or Slack), accumulate knowledge about who knows what and how decisions get made.
+
+As a consultant, you don't have that context. Every piece of information you need must be explicitly communicated. Every recommendation you make must be explicitly justified. You can't rely on accumulated trust and shared understanding—you build trust through clear, frequent communication.
+
+I spend half my consulting time on communication: writing updates, explaining decisions, documenting context, ensuring stakeholders understand trade-offs. It's not overhead—it's the core work of consulting.
+
+### Saying "No" is Part of Delivering Value
+
+This was the hardest lesson. As an employee, saying yes to requests is often the default. As a consultant, saying yes to everything is how you deliver mediocre results.
+
+Clients hire consultants for expertise. Part of that expertise is knowing when their requests won't solve their problems. Saying "That's not what you need" is uncomfortable, but it's why clients pay for consultants instead of just hiring contractors.
+
+I've had to tell clients that their desired migration wasn't worth the cost, that their architectural vision was too complex for their team size, that they should fix organizational issues before throwing technology at them. Those conversations are harder than writing code, but they're more valuable.
+
+## What Clients Actually Need
+
+What clients say they need and what they actually need often diverge. Understanding the difference is how you create value.
+
+### Clarity and Decision-Making Support
+
+Clients don't just need solutions—they need clarity about what their options are and confidence in choosing one.
+
+Most organizations have engineers who can implement solutions. What they lack is clear decision-making frameworks and confidence in architectural choices. Your job as a consultant is often to create that clarity: "Here are your options, here are the trade-offs, here's what I recommend and why."
+
+At Louis Vuitton, the technical team knew how to use GCP. What they needed was confidence that migrating was worth the cost and a clear plan for execution. I provided both: clear cost-benefit analysis, migration strategy, and risk mitigation. The value wasn't technical implementation—it was creating clarity and confidence.
+
+### Delivery Momentum, Not Perfect Architecture
+
+Clients almost never need perfect architecture. They need forward motion on stalled projects.
+
+The consultant who optimizes for perfect technical solutions loses to the consultant who optimizes for unblocking delivery. Your job is to create momentum: identify bottlenecks, propose pragmatic solutions, and help teams start moving again.
+
+At Aramisauto, we didn't create a perfect microservice architecture. We extracted the one service that was blocking team autonomy, implemented it pragmatically, and got it into production. That unblocked months of stalled work. Perfect could wait; delivery couldn't.
+
+### Knowledge Transfer, Not Dependency
+
+Bad consultants create dependency. They become the only person who understands key systems, making themselves indispensable. It feels like job security, but it's the opposite of value creation.
+
+Good consultants transfer knowledge. Every decision you make, document why. Every pattern you introduce, teach the team. Every solution you implement, pair with team members so they can maintain it.
+
+At ConsenSys, I didn't just design the public API layer—I paired with engineers to implement it, wrote documentation explaining the patterns, and conducted knowledge-sharing sessions. When my engagement ended, the team could evolve the API independently. That's successful consulting.
+
+## Building Trust: It's Not About Being Right
+
+Trust is your primary asset as a consultant. Without it, your recommendations don't get implemented. With it, you can transform how organizations work.
+
+### Show Up with a Point of View
+
+Clients hire consultants for expertise, not for neutrality. Showing up without opinions signals that you don't understand their domain well enough to have a perspective.
+
+This doesn't mean being dogmatic. It means having informed opinions that you're willing to defend and willing to update based on new information.
+
+When I start engagements, I spend the first week forming hypotheses: "It looks like your deployment bottleneck is X because of Y." I share those hypotheses early, clearly labeled as preliminary. This gives clients confidence that I'm engaged and thinking critically, even before I have complete information.
+
+### Deliver Incremental Value Quickly
+
+Don't wait until you have the perfect solution to deliver value. Find quick wins that demonstrate your value while you work on larger initiatives.
+
+In early weeks of consulting engagements, I look for:
+- Documentation gaps I can fill
+- Small process improvements that reduce friction
+- Clear architectural decisions that have been stalled
+
+These quick wins build trust. By the time I propose larger changes, the client has evidence that my recommendations work.
+
+### Document Decisions and Rationale
+
+Everything you recommend should be documented with rationale, not just "what" but "why." This serves two purposes: it forces you to think clearly, and it creates a reference for future decision-making.
+
+I write Architecture Decision Records (ADRs) for significant choices, implementation notes for tactical decisions, and retrospective documents after major milestones. This documentation becomes knowledge transfer and demonstrates clear thinking.
+
+Clients value consultants who think clearly and communicate transparently more than consultants who are always right.
+
+## Common Pitfalls: What Trips Up New Consultants
+
+Let me save you from mistakes I've made or seen others make.
+
+### Over-Engineering for Short Engagements
+
+When you know you'll only be around for 3-6 months, there's a temptation to build "the right way" as if you'll maintain it forever. This backfires.
+
+Instead, optimize for the team who will maintain your work after you leave. That might mean simpler architecture, more documentation, and patterns they're already familiar with rather than the technically optimal solution.
+
+### Avoiding Organizational Dynamics
+
+It's tempting to stay in the comfortable zone of technical problems and avoid organizational issues. But organizational dynamics determine whether your technical solutions get implemented and maintained.
+
+If teams don't collaborate well, your beautiful microservice architecture won't help. If deployments are bottlenecked by manual approvals, your CI/CD improvements won't matter.
+
+Pay attention to how decisions get made, where bottlenecks exist, and what organizational constraints you're working within. Address those or your technical recommendations won't stick.
+
+### Not Setting Clear Engagement Boundaries
+
+The biggest mistake new consultants make is not defining what success looks like and when the engagement is complete.
+
+At the start of every engagement, I document:
+- What problem are we solving?
+- What does success look like?
+- What's in scope and out of scope?
+- What's the timeline and how do we know when we're done?
+
+Without this, engagements drift, expectations misalign, and nobody is happy with the outcome.
+
+## Conclusion: Consulting is Leadership Through Influence
+
+Consulting isn't just engineering work with a different employment structure. It's leadership without authority, technical work with heavy organizational context, and solution delivery where communication is as important as code.
+
+The transition from employee to consultant requires developing skills beyond technical execution: diagnosis over prescription, clarity over complexity, and enabling others over creating dependency.
+
+If you're considering the shift, know that your technical skills are necessary but not sufficient. The consultants who succeed are those who understand that they're not hired to write code—they're hired to solve problems, create clarity, and enable organizations to move forward.
+
+That's a different skill set, but it's one you can develop. Start with empathy for what clients actually need, not what they ask for. Everything else builds from there.

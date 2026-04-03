@@ -38,112 +38,138 @@ const { title, subtitle, description, services, cta } = Astro.props;
 
 <style lang="scss">
   @use "@styles/variables" as *;
-  
+
   .consulting {
     padding: $space-20 $margin-page;
+    background-color: $color-surface-container-low;
   }
-  
+
   .consulting-container {
-    max-width: $max-width-content;
+    max-width: $max-width-wide;
     margin: 0 auto;
   }
-  
+
   .consulting-header {
     text-align: center;
-    max-width: 60ch;
-    margin: 0 auto $space-12;
+    max-width: 40rem;
+    margin: 0 auto $space-16;
   }
-  
+
   .section-title {
-    font-family: $font-display;
-    font-size: $text-6xl;
-    margin-bottom: $space-4;
+    font-family: $font-headline;
+    font-size: clamp($text-4xl, 6vw, $text-5xl);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: $letter-spacing-tight;
+    margin-bottom: $space-6;
     color: $color-text-primary;
   }
-  
+
   .subtitle {
-    font-size: $text-2xl;
-    color: $color-text-secondary;
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    color: $color-primary;
     margin-bottom: $space-4;
   }
-  
+
   .description {
     font-size: $text-lg;
     color: $color-text-secondary;
-    line-height: 1.7;
-  }
-  
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: $space-6;
-    margin-bottom: $space-10;
-  }
-  
-  .service-card {
-    padding: $space-6;
-    background-color: $color-bg-secondary;
-    border: 1px solid $color-surface;
-    border-radius: 8px;
-    transition: all $duration-base $ease-smooth;
-    
-    &:hover {
-      transform: translateY(-4px);
-      border-color: $color-accent;
-      box-shadow: 0 8px 24px rgba($color-accent, 0.1);
-    }
-  }
-  
-  .service-title {
-    font-family: $font-display;
-    font-size: $text-xl;
-    font-weight: 600;
-    color: $color-text-primary;
-    margin-bottom: $space-2;
-  }
-  
-  .service-description {
-    color: $color-text-secondary;
     line-height: 1.6;
   }
-  
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-6;
+    margin-bottom: $space-12;
+
+    @media (max-width: $bp-desktop) {
+      grid-template-columns: 1fr;
+      gap: $space-4;
+    }
+  }
+
+  .service-card {
+    padding: $space-10;
+    background-color: $color-surface-container-lowest;
+    border-radius: 0;
+    transition: all $duration-base $ease-smooth;
+
+    &:hover {
+      background-color: #ffffff;
+      transform: scale(1.02);
+      box-shadow: $shadow-ambient;
+    }
+  }
+
+  .service-title {
+    font-family: $font-headline;
+    font-size: $text-2xl;
+    font-weight: 700;
+    line-height: 1.3;
+    color: $color-text-primary;
+    margin-bottom: $space-3;
+    transition: color $duration-base;
+
+    .service-card:hover & {
+      color: $color-primary;
+    }
+  }
+
+  .service-description {
+    color: $color-text-secondary;
+    line-height: 1.7;
+  }
+
   .consulting-cta {
     text-align: center;
   }
-  
+
   .cta {
     display: inline-block;
     padding: $space-4 $space-8;
-    font-size: $text-lg;
-    font-weight: 600;
-    background-color: $color-accent;
+    font-family: $font-headline;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+    background-color: $color-primary;
     color: white;
     text-decoration: none;
-    border-radius: 8px;
+    border-radius: 0;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
     transition: all $duration-base $ease-smooth;
-    
+
     &:hover {
-      background-color: $color-accent-light;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba($color-accent, 0.3);
+      background-color: $color-primary-container;
+      transform: scale(1.05);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    &:active {
+      transform: scale(0.95);
     }
   }
-  
+
   @media (max-width: $bp-tablet) {
     .consulting {
       padding: $space-16 $space-4;
     }
-    
+
     .section-title {
-      font-size: $text-4xl;
+      font-size: $text-3xl;
     }
-    
+
     .subtitle {
-      font-size: $text-xl;
+      font-size: $text-xs;
     }
-    
-    .services-grid {
-      grid-template-columns: 1fr;
+
+    .service-card {
+      padding: $space-6;
     }
   }
 </style>

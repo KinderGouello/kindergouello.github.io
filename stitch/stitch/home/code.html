@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ALEX VANE | Engineering Leadership</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700;800;900&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              // Primary: High-contrast Accessible Blue (WCAG AA compliant against white and dark backgrounds)
+              // #1E4ED8 is Tailwind's blue-700, provides 4.7:1 vs White, and >4.5:1 vs dark grays
+              // Switching to #2563EB (blue-600) for "Electric" feel while maintaining 4.5:1 on white
+              "primary": "#2563EB", 
+              "on-primary": "#ffffff",
+              "primary-container": "#1E40AF", // Deeper blue for contrast areas
+              "on-primary-fixed-variant": "#172554",
+              
+              "surface-container-low": "#f6f3f2",
+              "surface-container": "#f0edec",
+              "surface-container-highest": "#e5e2e1",
+              "surface-container-lowest": "#ffffff",
+              
+              "on-surface": "#1c1b1b",
+              "on-surface-variant": "#444444", // Slightly darkened for AA contrast (minimum 4.5:1)
+              "outline": "#666666", // Darkened for better visibility
+              "outline-variant": "#c3c5d9",
+              
+              "background": "#fcf9f8",
+              "on-background": "#1c1b1b",
+              
+              "secondary": "#334155",
+              "on-secondary": "#ffffff",
+              
+              "error": "#ba1a1a",
+              "on-error": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Epilogue"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            animation: {
+              'float': 'float 20s ease-in-out infinite',
+              'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'dash': 'dash 15s linear infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+                '50%': { transform: 'translate(2%, 2%) scale(1.05)' },
+              },
+              dash: {
+                '0%': { 'stroke-dashoffset': '1000' },
+                '100%': { 'stroke-dashoffset': '0' }
+              }
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .architectural-grid {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(37, 99, 235, 0.5);
+        }
+        .text-mask {
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.4); /* Increased thickness for better legibility */
+            color: transparent;
+        }
+        .bg-mesh {
+            background: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(30, 64, 175, 0.15) 0%, transparent 40%);
+        }
+    </style>
+<style>
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+</style><link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet"/></head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-white">
+<!-- Top Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-xl border-b border-white/10">
+<div class="flex justify-between items-center px-12 h-20 w-full max-w-[1920px] mx-auto">
+<div class="font-['Epilogue'] text-lg font-extrabold tracking-tighter text-white">
+            ALEX VANE | Engineering Leadership
+        </div>
+<div class="hidden md:flex items-center space-x-10">
+<a class="font-['Epilogue'] font-bold tracking-tight uppercase text-[11px] text-[#3B82F6] border-b-2 border-[#3B82F6] pb-1" href="#">Home</a>
+<a class="font-['Epilogue'] font-bold tracking-tight uppercase text-[11px] text-stone-300 hover:text-white transition-colors duration-200" href="#">Services</a>
+<a class="font-['Epilogue'] font-bold tracking-tight uppercase text-[11px] text-stone-300 hover:text-white transition-colors duration-200" href="#">Case Studies</a>
+<a class="font-['Epilogue'] font-bold tracking-tight uppercase text-[11px] text-stone-300 hover:text-white transition-colors duration-200" href="#">About</a>
+<a class="font-['Epilogue'] font-bold tracking-tight uppercase text-[11px] text-stone-300 hover:text-white transition-colors duration-200" href="#">Blog</a>
+<a class="font-['Epilogue'] font-bold tracking-tight uppercase text-[11px] text-stone-300 hover:text-white transition-colors duration-200" href="#">Contact</a>
+</div>
+<button class="bg-primary text-white px-6 py-3 rounded-lg font-['Epilogue'] font-bold tracking-tight uppercase text-[11px] shadow-lg hover:bg-primary-container transition-all active:scale-95">Contact Me</button>
+</div>
+</nav>
+<!-- Immersive Full-Screen Hero Section -->
+<header class="relative h-screen w-full flex items-center justify-center overflow-hidden bg-[#0a0a0a]">
+<!-- Dynamic Background Effects -->
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 architectural-grid opacity-30"></div>
+<div class="absolute inset-0 bg-mesh"></div>
+<!-- Animated Geometric Lines / Abstract SVG -->
+<svg class="absolute inset-0 w-full h-full opacity-40" preserveaspectratio="xMidYMid slice" viewbox="0 0 1000 1000">
+<path class="animate-dash" d="M -100,500 Q 250,200 500,500 T 1100,500" fill="none" stroke="#2563EB" stroke-dasharray="100" stroke-width="0.8"></path>
+<path class="animate-dash" d="M -100,600 Q 250,300 500,600 T 1100,600" fill="none" stroke="#2563EB" stroke-dasharray="150" stroke-width="0.8" style="animation-delay: -2s;"></path>
+<circle class="animate-pulse-slow" cx="80%" cy="30%" fill="none" r="150" stroke="#2563EB" stroke-opacity="0.3" stroke-width="1.5"></circle>
+</svg>
+<!-- Dark Overlays -->
+<div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/70 via-transparent to-[#0a0a0a] z-10"></div>
+<!-- Background Image with Parallax-like float -->
+<img alt="Modern architectural lines" class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale animate-float" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBU2BZEtIVExFBNdqfB4xR7116XvdMuYgUzdy9PUox2nwfh0uiG_iml0GIdR3SwoU5JMDaknmZWwYXF73AZoRlZUsIhks1jA7eNVE5Gt3BpPnOLU1F7UXv7mipMBM3yqlGv4LnJmGLmsew2DuUZJgFbYW0VmyecL6t9rby9wpyE6rTfcmrY_UuwohnSRZZQ28XHFjV9W63WT90fmelPu9qnFNmbnrD1_WZqtbSCgaxutWSjXsyN_lu6CoE9JCZxTIpolW5v03SLYZc"/>
+</div>
+<div class="container mx-auto px-6 relative z-20 text-center">
+<div class="max-w-5xl mx-auto">
+<div class="inline-flex items-center gap-4 mb-8">
+<span class="h-[1px] w-12 bg-primary"></span>
+<span class="text-[#60A5FA] font-label text-xs font-bold tracking-[0.4em] uppercase">Fractional CTO &amp; Engineering Strategist</span>
+<span class="h-[1px] w-12 bg-primary"></span>
+</div>
+<h1 class="font-headline text-[10vw] md:text-[8rem] font-black tracking-tighter leading-[0.85] text-white mb-10 uppercase">
+                SCALING <br/>
+<span class="text-mask">IMPACT.</span>
+</h1>
+<p class="text-xl md:text-3xl font-light text-stone-200 leading-relaxed mb-12 max-w-3xl mx-auto">
+                Bridging the gap between complex technical challenges and <span class="text-[#60A5FA] font-bold">predictable business outcomes</span>.
+            </p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-6">
+<button class="bg-primary text-white px-10 py-5 rounded-full font-headline font-bold text-sm tracking-widest uppercase shadow-[0_20px_40px_rgba(37,99,235,0.4)] hover:scale-105 transition-all active:scale-95 group flex items-center gap-3">
+                    Contact Me
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="bg-white/10 backdrop-blur-md text-white border border-white/20 px-10 py-5 rounded-full font-headline font-bold text-sm tracking-widest uppercase hover:bg-white/20 transition-all active:scale-95">
+                    View Case Studies
+                </button>
+</div>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 cursor-pointer group z-20">
+<span class="text-[10px] font-label font-bold tracking-[0.3em] uppercase text-stone-400 group-hover:text-primary transition-colors">Scroll to Explore</span>
+<div class="w-px h-16 bg-white/20 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1/2 bg-primary"></div>
+</div>
+</div>
+</header>
+<!-- Proof/Trust Section -->
+<section class="py-24 bg-surface-container-low border-y border-outline-variant/20">
+<div class="container mx-auto px-12">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="md:col-span-1 md:col-span-4 text-center mb-16">
+<h2 class="font-headline text-2xl font-bold tracking-tight text-on-surface">Proven Authority.</h2>
+<p class="text-on-surface-variant text-sm mt-2 font-medium">13+ Years of Architectural Leadership</p>
+</div>
+<div class="md:col-span-4 overflow-hidden relative">
+<div class="flex animate-marquee whitespace-nowrap">
+<!-- First set -->
+<div class="flex items-center gap-16 md:gap-24 px-8">
+<div class="flex flex-col items-center gap-3">
+<span class="material-symbols-outlined text-primary/60 text-2xl">payments</span>
+<span class="font-headline font-extrabold text-xl tracking-tighter italic text-on-surface opacity-75">FINTECH_GLOBAL</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<span class="material-symbols-outlined text-primary/60 text-2xl">rocket_launch</span>
+<span class="font-headline font-extrabold text-xl tracking-tighter italic text-on-surface opacity-75">NEOSCALE</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<span class="material-symbols-outlined text-primary/60 text-2xl">memory</span>
+<span class="font-headline font-extrabold text-xl tracking-tighter italic text-on-surface opacity-75">CORE_LOGIC</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<span class="material-symbols-outlined text-primary/60 text-2xl">database</span>
+<span class="font-headline font-extrabold text-xl tracking-tighter italic text-on-surface opacity-75">DATA_MINER</span>
+</div>
+</div>
+<!-- Duplicated set for seamless loop -->
+<div class="flex items-center gap-16 md:gap-24 px-8">
+<div class="flex flex-col items-center gap-3">
+<span class="material-symbols-outlined text-primary/60 text-2xl">payments</span>
+<span class="font-headline font-extrabold text-xl tracking-tighter italic text-on-surface opacity-75">FINTECH_GLOBAL</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<span class="material-symbols-outlined text-primary/60 text-2xl">rocket_launch</span>
+<span class="font-headline font-extrabold text-xl tracking-tighter italic text-on-surface opacity-75">NEOSCALE</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<span class="material-symbols-outlined text-primary/60 text-2xl">memory</span>
+<span class="font-headline font-extrabold text-xl tracking-tighter italic text-on-surface opacity-75">CORE_LOGIC</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<span class="material-symbols-outlined text-primary/60 text-2xl">database</span>
+<span class="font-headline font-extrabold text-xl tracking-tighter italic text-on-surface opacity-75">DATA_MINER</span>
+</div>
+</div>
+</div>
+<!-- Gradient Masks for smooth fade -->
+<div class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-surface-container-low to-transparent z-10 pointer-events-none"></div>
+<div class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-surface-container-low to-transparent z-10 pointer-events-none"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Expensive Problems Section -->
+<section class="py-32 relative overflow-hidden bg-background">
+<div class="container mx-auto px-12">
+<div class="flex flex-col md:flex-row gap-20 items-start">
+<div class="md:w-1/3">
+<h2 class="font-headline text-4xl font-bold tracking-tighter leading-none mb-6">
+                    Expensive Problems <br/><span class="text-primary">I Solve</span>
+</h2>
+<p class="text-on-surface-variant leading-relaxed">
+                    I provide the fractional leadership and engineering depth needed to unlock your team's full potential, eliminating the friction points that kill high-growth companies.
+                </p>
+</div>
+<div class="md:w-2/3 relative group/slider">
+<div class="swiper problems-swiper pb-12 overflow-hidden">
+<div class="swiper-wrapper">
+<!-- Problem Item 1 -->
+<div class="swiper-slide h-auto">
+<a class="block h-full group p-10 bg-surface-container-lowest hover:bg-white transition-all border-b-2 border-transparent hover:border-primary focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer" href="#">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-primary font-label font-bold text-xs tracking-widest mb-4 block uppercase">01 / Structural Risk</span>
+<h3 class="font-headline text-3xl font-bold mb-4 group-hover:text-primary transition-colors text-on-surface">Growth Debt</h3>
+<p class="text-on-surface-variant max-w-lg">Your team is growing fast, but output is slowing down. I restructure your SDLC and communication loops to restore velocity without hiring more headcount.</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-4xl">architecture</span>
+</div>
+</a>
+</div>
+<!-- Problem Item 2 -->
+<div class="swiper-slide h-auto">
+<a class="block h-full group p-10 bg-surface-container-lowest hover:bg-white transition-all border-b-2 border-transparent hover:border-primary focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer" href="#">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-primary font-label font-bold text-xs tracking-widest mb-4 block uppercase">02 / Alignment Gaps</span>
+<h3 class="font-headline text-3xl font-bold mb-4 group-hover:text-primary transition-colors text-on-surface">Roadmap Stalls</h3>
+<p class="text-on-surface-variant max-w-lg">Critical features are missing deadlines. I perform a deep-dive audit to identify bottlenecks and realign technical priorities with business goals.</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-4xl">timer_off</span>
+</div>
+</a>
+</div>
+<!-- Problem Item 3 -->
+<div class="swiper-slide h-auto">
+<a class="block h-full group p-10 bg-surface-container-lowest hover:bg-white transition-all border-b-2 border-transparent hover:border-primary focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer" href="#">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-primary font-label font-bold text-xs tracking-widest mb-4 block uppercase">03 / Legacy Inertia</span>
+<h3 class="font-headline text-3xl font-bold mb-4 group-hover:text-primary transition-colors text-on-surface">Technical Debt</h3>
+<p class="text-on-surface-variant max-w-lg">Maintaining old systems consumes 80% of your resources. I design migration strategies and architectural refactors that pay for themselves in efficiency.</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-4xl">construction</span>
+</div>
+</a>
+</div>
+</div>
+<!-- Pagination and Navigation -->
+<div class="flex items-center gap-4 mt-8">
+<div class="swiper-button-prev-custom cursor-pointer text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<div class="problems-pagination flex gap-2 !w-auto"></div>
+<div class="swiper-button-next-custom cursor-pointer text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ROI / Metrics Section (Bento Style) -->
+<section class="py-32 bg-[#0d0d0d] text-white relative">
+<div class="absolute inset-0 architectural-grid opacity-10"></div>
+<div class="container mx-auto px-12 relative z-10">
+<div class="mb-20">
+<h2 class="font-headline text-5xl font-bold tracking-tighter mb-4 text-glow">The ROI of Leadership</h2>
+<p class="text-stone-300 max-w-xl text-lg">Engineering is an investment, not a cost center. My focus is on moving the needle where it matters most.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[600px]">
+<div class="md:col-span-8 bg-primary/20 p-12 flex flex-col justify-end border border-primary/40 rounded-lg group">
+<span class="text-6xl font-headline font-bold mb-4 group-hover:scale-110 transition-transform origin-left text-white">40%</span>
+<h3 class="text-2xl font-bold mb-2">Reduction in Cycle Time</h3>
+<p class="text-stone-300 max-w-md">Streamlined deployment pipelines and removed cross-team dependencies for a Series C fintech, enabling weekly production releases.</p>
+</div>
+<div class="md:col-span-4 bg-white/5 p-12 flex flex-col justify-center border border-white/10 rounded-lg">
+<div class="w-12 h-1 bg-primary mb-8"></div>
+<span class="text-4xl font-headline font-bold mb-4">$2.4M</span>
+<h3 class="text-xl font-bold mb-2">Infrastructure Savings</h3>
+<p class="text-stone-400 text-sm">Cloud cost optimization and architectural simplification during a fractional engagement.</p>
+</div>
+<div class="md:col-span-4 bg-white/5 p-12 flex flex-col justify-center border border-white/10 rounded-lg">
+<span class="text-4xl font-headline font-bold mb-4">Zero</span>
+<h3 class="text-xl font-bold mb-2">Technical Churn</h3>
+<p class="text-stone-400 text-sm">Retention of key senior engineering talent through improved mentorship and clear career ladders.</p>
+</div>
+<div class="md:col-span-8 bg-white/5 p-12 flex items-center justify-between border border-white/10 rounded-lg overflow-hidden relative">
+<div class="relative z-10">
+<h3 class="text-2xl font-bold mb-4">Ready to stabilize your roadmap?</h3>
+<p class="text-stone-300 max-w-md mb-8">Engineering velocity isn't about working harder. It's about designing the systems that make success inevitable.</p>
+<button class="bg-primary text-white px-8 py-4 rounded font-bold text-xs uppercase tracking-widest hover:bg-primary-container transition-colors shadow-lg">Contact Me</button>
+</div>
+<img alt="Clean data visualization" class="absolute right-[-100px] top-0 h-full opacity-20 hidden lg:block" data-alt="Monochromatic data dashboard with clean minimalist graphs and technical architectural grid lines in dark blue tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJYMiPDqEJtyY_EphJy59JnbLi0eyseLxGB4dpHX74QGqhxwHbIndf1zPt3V_GOIxMbdywZ6JbJs74v4fQb5cqv-mzEmYAfeiDE-N5gFb-We3sSbuv1dTAyvEtDEFEQtgMgt79umhXHpZjG70AGdbG3MXMjV5r0pvjBqm4Y_CFL-VEZCdyrEPduH4tsZaU_eiuU65U7f6mAZZhQt36PVga8d9DrHtjzlMp6X8X2jbDtLwyGDDefvT8LA4tkqadMh2Ol1sW50ujeeg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-[#f6f3f2] border-t border-stone-300">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 py-20 max-w-[1440px] mx-auto">
+<div class="md:col-span-1">
+<div class="font-['Epilogue'] font-extrabold text-stone-900 uppercase tracking-widest mb-6">
+                ALEX VANE
+            </div>
+<p class="text-stone-700 font-['Inter'] text-sm leading-relaxed font-medium">
+                Senior Engineering Leader specialized in scaling teams and complex architectural transformations.
+            </p>
+</div>
+<div class="md:col-span-1">
+<h4 class="font-headline font-bold text-xs uppercase tracking-widest mb-6 text-on-surface">Capabilities</h4>
+<ul class="space-y-4">
+<li><a class="text-stone-600 hover:text-primary transition-all duration-300 font-['Inter'] text-sm tracking-wide underline-offset-8 hover:underline font-medium" href="#">Fractional CTO</a></li>
+<li><a class="text-stone-600 hover:text-primary transition-all duration-300 font-['Inter'] text-sm tracking-wide underline-offset-8 hover:underline font-medium" href="#">Engineering Leadership</a></li>
+<li><a class="text-stone-600 hover:text-primary transition-all duration-300 font-['Inter'] text-sm tracking-wide underline-offset-8 hover:underline font-medium" href="#">Cloud Strategy</a></li>
+</ul>
+</div>
+<div class="md:col-span-1">
+<h4 class="font-headline font-bold text-xs uppercase tracking-widest mb-6 text-on-surface">Insights</h4>
+<ul class="space-y-4">
+<li><a class="text-stone-600 hover:text-primary transition-all duration-300 font-['Inter'] text-sm tracking-wide underline-offset-8 hover:underline font-medium" href="#">Engineering Blog</a></li>
+<li><a class="text-stone-600 hover:text-primary transition-all duration-300 font-['Inter'] text-sm tracking-wide underline-offset-8 hover:underline font-medium" href="#">Case Studies</a></li>
+<li><a class="text-stone-600 hover:text-primary transition-all duration-300 font-['Inter'] text-sm tracking-wide underline-offset-8 hover:underline font-medium" href="#">Contact</a></li>
+</ul>
+</div>
+<div class="md:col-span-1">
+<h4 class="font-headline font-bold text-xs uppercase tracking-widest mb-6 text-on-surface">Legal</h4>
+<ul class="space-y-4">
+<li><a class="text-stone-600 hover:text-primary transition-all duration-300 font-['Inter'] text-sm tracking-wide underline-offset-8 hover:underline font-medium" href="#">Privacy Strategy</a></li>
+<li><p class="text-stone-500 font-['Inter'] text-xs mt-8">© 2024 ALEX VANE. Architectural Leadership &amp; Engineering Excellence.</p></li>
+</ul>
+</div>
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const swiper = new Swiper('.problems-swiper', {
+      slidesPerView: 1,
+      spaceBetween: 0,
+      loop: false,
+      pagination: {
+        el: '.problems-pagination',
+        clickable: true,
+        renderBullet: function (index, className) {
+          return '<span class="' + className + ' !w-2 !h-2 !bg-outline !opacity-50 !rounded-none transition-all [&.swiper-pagination-bullet-active]:!bg-primary [&.swiper-pagination-bullet-active]:!opacity-100 [&.swiper-pagination-bullet-active]:!w-8"></span>';
+        },
+      },
+      navigation: {
+        nextEl: '.swiper-button-next-custom',
+        prevEl: '.swiper-button-prev-custom',
+      },
+      breakpoints: {
+        1024: {
+          slidesPerView: 1.1,
+          spaceBetween: 0
+        }
+      }
+    });
+  });
+</script></body></html>

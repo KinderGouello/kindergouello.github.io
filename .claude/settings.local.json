@@ -3,7 +3,8 @@
     "allow": [
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(npm create:*)"
+      "Bash(npm create:*)",
+      "Bash(npm run:*)"
     ]
   }
 }

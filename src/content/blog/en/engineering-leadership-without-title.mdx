@@ -1,0 +1,151 @@
+---
+title: "Engineering Leadership Without the Manager Title"
+description: "You don't need a manager title to lead. Learn how to create impact through technical excellence, clarity, and enabling others—the skills that define effective engineering leadership."
+publishDate: 2026-03-18
+category: "leadership"
+tags: ["leadership", "mentoring", "influence", "team-dynamics"]
+lang: "en"
+featured: true
+draft: false
+---
+
+One of the most pervasive myths in software engineering is that leadership requires a title. That you can't lead until someone makes you a "Tech Lead," "Engineering Manager," or "Architect." This myth holds talented engineers back from creating the impact they're capable of.
+
+During my time as Lead Developer at Louis Vuitton, I learned that the most effective leadership often comes from engineers without formal authority. The developers who shaped how we worked, improved how we delivered, and enabled others to grow weren't always the ones with "Lead" in their title. They were the ones who chose to lead through their work.
+
+Leadership isn't about authority. It's about creating clarity, enabling others, and raising the bar through example. Here's how to do that without waiting for a promotion.
+
+## Leading Through Technical Excellence
+
+Your first leadership tool is your craft. The quality of your work sets standards for everyone around you.
+
+### Code Reviews as Mentoring Opportunities
+
+Code review is where junior engineers become senior engineers. It's not about gatekeeping or showing off your knowledge—it's about helping others grow while maintaining quality.
+
+When reviewing code, I focus on three questions:
+1. **Does this solve the right problem?** (Architecture and requirements alignment)
+2. **Is this maintainable?** (Clarity, testability, future-proofing)
+3. **What can the author learn from this?** (Growth opportunity)
+
+At Louis Vuitton, we had a culture where code reviews were teaching moments. When a junior developer submitted their first API endpoint, I didn't just approve or reject it—I explained why certain patterns mattered, showed alternative approaches, and connected the code to larger architectural decisions.
+
+The result? Three developers I mentored this way became autonomous contributors who made better architectural decisions on their own. That's leadership: making others better.
+
+### Architecture Decisions That Enable Team Success
+
+Technical decisions have organizational impact. When you design an API, structure a module, or choose a pattern, you're not just writing code—you're shaping how your team will work for months or years.
+
+During the platform migration to GCP, we designed our infrastructure-as-code setup with the team in mind. We could have optimized for technical elegance, but instead we optimized for team clarity: clear module boundaries, explicit dependencies, and documentation embedded in the code.
+
+The measure of a good architecture decision isn't just technical correctness—it's whether it empowers your team to move faster with confidence.
+
+### Setting Quality Standards by Example
+
+You can't mandate quality. You can only demonstrate it and explain why it matters.
+
+When I joined new teams, I didn't push for test coverage metrics or architectural rules. Instead, I wrote well-tested, clearly structured code and explained my reasoning in PRs and team discussions. Over time, others adopted similar practices—not because they were required to, but because they saw the value.
+
+Quality standards that come from example stick. Quality standards that come from mandate feel like bureaucracy.
+
+## Creating Clarity
+
+The second leadership tool is clarity. Great engineers turn ambiguity into direction.
+
+### Documentation That Unblocks Teams
+
+Documentation isn't about writing everything down—it's about removing friction. The question isn't "What should we document?" but "What questions keep coming up?" and "What's blocking people from moving forward?"
+
+At Louis Vuitton, we maintained three types of documentation:
+1. **Architecture Decision Records (ADRs)** for significant technical choices
+2. **Onboarding guides** for new team members
+3. **Runbooks** for operational tasks
+
+Each had a clear purpose: ADRs created alignment, onboarding guides accelerated ramp-up time (we cut onboarding from 4 weeks to 2), and runbooks prevented 3am panic.
+
+The key is writing documentation that people actually use. If nobody reads it, you're not creating clarity—you're creating noise.
+
+### Architecture Decision Records for Alignment
+
+ADRs are one of the highest-leverage documents you can write. When you make a significant technical decision, write down:
+- What problem you're solving
+- What options you considered
+- What you decided and why
+- What trade-offs you accepted
+
+This serves two purposes: it forces you to think clearly about your decision, and it creates a reference for future team members who wonder "Why did they do it this way?"
+
+During the Heroku-to-GCP migration, I wrote ADRs for infrastructure choices, deployment patterns, and monitoring strategies. When new engineers joined six months later, those ADRs answered their questions before they had to ask them.
+
+### Transparent Technical Trade-Offs
+
+Every technical decision involves trade-offs. Leadership means making those trade-offs explicit rather than pretending they don't exist.
+
+When we chose to adopt a modular NestJS architecture with Nx monorepo, it wasn't a perfect solution. It brought complexity in build tooling and required team learning. But it solved a real problem: we needed to generate backend features rapidly while maintaining consistency.
+
+I didn't sell it as the "best" approach—I explained the trade-off: higher initial complexity for faster feature delivery. The team bought in because they understood what we were gaining and what it would cost.
+
+Hiding trade-offs creates surprises. Explaining them creates trust.
+
+## Enabling Others
+
+The third leadership tool is enabling others. Leadership isn't about being the smartest person in the room—it's about making everyone else smarter.
+
+### Mentoring Junior Developers
+
+Mentoring isn't about having all the answers. It's about asking the right questions and creating safe spaces for learning.
+
+When working with junior developers, I follow a simple pattern:
+1. Let them try first
+2. Ask questions that lead them to insights
+3. Provide context they're missing
+4. Celebrate their growth
+
+One junior developer struggled with service boundaries in our microservice architecture. Instead of telling them the "right" answer, I asked: "What happens if this service goes down? What should still work?" That question led them to understand why we needed clear boundaries and isolated failure domains.
+
+They figured it out themselves. That's more powerful than me just telling them.
+
+### Improving Onboarding Processes
+
+Every time a new developer joins, you have an opportunity to improve your team. Not just by adding someone new, but by improving how you onboard them.
+
+At Kapten/FreeNow, we reduced ramp-up time by 50% by building a structured onboarding process:
+- Day 1: Environment setup with scripts, not manual steps
+- Week 1: Pairing on small bug fixes to learn the codebase
+- Week 2-3: First feature delivery with close mentoring
+- Week 4: Retrospective and feedback loop
+
+We also paired new hires with existing team members for the first month. Not just for knowledge transfer, but to build relationships and psychological safety.
+
+The faster someone feels confident and connected, the faster they contribute. That's leadership through process design.
+
+### Building Psychological Safety in Code Review
+
+Code review can either enable growth or create fear. The difference is psychological safety.
+
+I follow three rules in code review:
+1. **Assume good intent**: Start from the position that the author made reasonable choices given what they knew
+2. **Ask questions before giving answers**: "What led you to this approach?" before "This should be done differently"
+3. **Praise good work explicitly**: If something is well done, say so. Positive feedback shapes behavior as much as critique.
+
+When junior developers feel safe in code review, they take on more challenging work. When they fear judgment, they play it safe and learn slower.
+
+Your code review tone shapes your team's growth trajectory.
+
+## The Louis Vuitton Example
+
+At Louis Vuitton, I held the "Lead Developer" title, but my impact didn't come from the title—it came from applying these principles consistently.
+
+I led through technical excellence by establishing clear patterns for our modular architecture and demonstrating them in my own code. I created clarity through ADRs and onboarding documentation that the team actually used. I enabled others by mentoring junior developers and improving our onboarding process.
+
+The result? The team's velocity improved by 40%, not because I told people to work faster, but because I removed friction and created clarity. Developers ramped up in half the time. Architectural decisions stopped being debates and started being references to documented patterns.
+
+That's what leadership without authority looks like: you raise the bar through example, create clarity where there's ambiguity, and enable others to succeed.
+
+## Conclusion: Impact Over Authority
+
+You don't need a title to lead. You need to choose to lead through your work.
+
+Lead through technical excellence—your code sets standards. Lead through clarity—your documentation and decisions remove friction. Lead through enabling others—your mentoring multiplies impact.
+
+The best leadership isn't about having authority over others. It's about using your skills to make everyone around you better. That's a choice available to every engineer, at any level, starting today.

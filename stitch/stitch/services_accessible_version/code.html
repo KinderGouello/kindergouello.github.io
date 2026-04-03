@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Strategic Engineering Solutions | ALEX VANE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght@100..700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              // WCAG 2.1 AA Compliant Palette
+              "primary": "#0047E0", // Darker blue for better contrast on light (4.65:1)
+              "on-primary": "#ffffff",
+              "primary-container": "#0047E0",
+              "on-primary-container": "#ffffff",
+              "on-primary-fixed-variant": "#0032A0",
+              
+              "surface": "#FCF9F8",
+              "surface-container-low": "#F6F3F2",
+              "surface-container": "#F0EDEC",
+              "surface-container-high": "#EBE7E7",
+              "surface-container-highest": "#E5E2E1",
+              "surface-container-lowest": "#FFFFFF",
+              
+              "on-surface": "#1A1919", // Near black for maximum contrast
+              "on-surface-variant": "#494747", // Darker gray for readability (7:1 on white)
+              "outline": "#6B6969",
+              "outline-variant": "#C3C5D9",
+              
+              "secondary": "#2D3E85", // Darker navy
+              "on-secondary": "#ffffff",
+              
+              "background": "#FCF9F8",
+              "on-background": "#1A1919",
+              
+              "error": "#B00020",
+              "on-error": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Epilogue", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .grid-overlay {
+            background-image: linear-gradient(to right, rgba(107, 105, 105, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(107, 105, 105, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-surface-container-highest">
+<div class="flex justify-between items-center px-12 h-20 w-full max-w-[1920px] mx-auto">
+<div class="font-headline text-lg font-extrabold tracking-tighter text-on-surface">
+            ALEX VANE | Engineering Leadership
+        </div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-headline font-bold tracking-tight uppercase text-[11px] text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Home</a>
+<a class="font-headline font-bold tracking-tight uppercase text-[11px] text-primary border-b-2 border-primary pb-1" href="#">Services</a>
+<a class="font-headline font-bold tracking-tight uppercase text-[11px] text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Case Studies</a>
+<a class="font-headline font-bold tracking-tight uppercase text-[11px] text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">About</a>
+<a class="font-headline font-bold tracking-tight uppercase text-[11px] text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Blog</a>
+<a class="font-headline font-bold tracking-tight uppercase text-[11px] text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Contact</a>
+<button class="bg-primary hover:bg-on-primary-fixed-variant text-on-primary px-6 py-2.5 rounded-lg font-headline font-bold tracking-tight uppercase text-[11px] transition-all duration-300 active:scale-95">
+                Book an Audit
+            </button>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[614px] flex items-center overflow-hidden grid-overlay border-b border-surface-container">
+<div class="max-w-[1440px] mx-auto px-12 py-32 grid grid-cols-12 gap-8 w-full">
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<div class="inline-flex items-center space-x-2 text-primary font-label text-[11px] uppercase tracking-widest font-bold">
+<span class="w-8 h-px bg-primary"></span>
+<span>Productized Leadership</span>
+</div>
+<h1 class="font-headline text-6xl md:text-8xl font-extrabold tracking-tighter text-on-surface leading-[0.9]">
+                    Strategic<br/>Engineering<br/><span class="text-primary">Solutions.</span>
+</h1>
+<p class="font-body text-xl text-on-surface-variant max-w-xl leading-relaxed">
+                    Moving beyond generic consulting. I provide architectural clarity and leadership frameworks designed to scale engineering organizations from the inside out.
+                </p>
+</div>
+</div>
+<!-- Decorative Architectural Detail -->
+<div class="absolute right-0 bottom-0 opacity-10 hidden lg:block">
+<svg fill="none" height="400" viewbox="0 0 400 400" width="400" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 400L400 0M100 400L400 100M200 400L400 200M300 400L400 300" stroke="currentColor" stroke-width="2"></path>
+</svg>
+</div>
+</section>
+<!-- Services Grid -->
+<section class="bg-surface-container-low py-32">
+<div class="max-w-[1440px] mx-auto px-12">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-16">
+<!-- Service 1 -->
+<div class="md:col-span-12 lg:col-span-4 flex flex-col group">
+<div class="bg-surface-container-lowest p-10 h-full flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)] transition-all duration-500 rounded-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 p-6">
+<span class="material-symbols-outlined text-primary text-4xl opacity-30 group-hover:opacity-100 transition-opacity duration-500">groups</span>
+</div>
+<div class="space-y-6 flex-grow">
+<span class="font-label text-[11px] font-bold uppercase tracking-widest text-outline">Service 01</span>
+<h3 class="font-headline text-3xl font-bold tracking-tight text-on-surface">Fractional Engineering Leadership</h3>
+<div class="space-y-4 pt-4 border-t border-surface-container">
+<div class="space-y-1">
+<p class="font-label text-[10px] uppercase font-bold text-primary tracking-widest">The Problem</p>
+<p class="text-on-surface-variant text-sm leading-relaxed">Stalled delivery, high attrition, or a "black box" engineering culture where product and tech are misaligned.</p>
+</div>
+<div class="space-y-1">
+<p class="font-label text-[10px] uppercase font-bold text-primary tracking-widest">The Solution</p>
+<p class="text-on-surface-variant text-sm leading-relaxed">I embed as your VPE or CTO for 10-15 hours/week, establishing hiring frameworks, delivery rituals, and executive reporting.</p>
+</div>
+</div>
+<ul class="space-y-3 pt-6">
+<li class="flex items-start space-x-3 text-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Talent Density Audits &amp; Hiring Maps</span>
+</li>
+<li class="flex items-start space-x-3 text-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>DORA Metrics Implementation</span>
+</li>
+<li class="flex items-start space-x-3 text-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Executive Liaison &amp; Roadmap Sync</span>
+</li>
+</ul>
+</div>
+<button class="mt-12 w-full py-4 bg-primary text-on-primary font-headline font-bold text-sm tracking-tight rounded hover:bg-on-primary-fixed-variant transition-colors flex justify-center items-center space-x-2 group/btn">
+<span>Discuss a Service</span>
+<span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Service 2 -->
+<div class="md:col-span-12 lg:col-span-4 flex flex-col group">
+<div class="bg-surface-container-lowest p-10 h-full flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)] transition-all duration-500 rounded-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 p-6">
+<span class="material-symbols-outlined text-primary text-4xl opacity-30 group-hover:opacity-100 transition-opacity duration-500">architecture</span>
+</div>
+<div class="space-y-6 flex-grow">
+<span class="font-label text-[11px] font-bold uppercase tracking-widest text-outline">Service 02</span>
+<h3 class="font-headline text-3xl font-bold tracking-tight text-on-surface">Legacy Modernization &amp; Architecture</h3>
+<div class="space-y-4 pt-4 border-t border-surface-container">
+<div class="space-y-1">
+<p class="font-label text-[10px] uppercase font-bold text-primary tracking-widest">The Problem</p>
+<p class="text-on-surface-variant text-sm leading-relaxed">Tech debt is strangling the roadmap. Deployments are terrifying. The monolith has become a liability.</p>
+</div>
+<div class="space-y-1">
+<p class="font-label text-[10px] uppercase font-bold text-primary tracking-widest">The Solution</p>
+<p class="text-on-surface-variant text-sm leading-relaxed">A surgical modernization strategy that prioritizes business continuity while migrating core pillars to sustainable patterns.</p>
+</div>
+</div>
+<ul class="space-y-3 pt-6">
+<li class="flex items-start space-x-3 text-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Strangler Fig Migration Strategy</span>
+</li>
+<li class="flex items-start space-x-3 text-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Cloud-Native Cost Optimization</span>
+</li>
+<li class="flex items-start space-x-3 text-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Infrastructure as Code (IaC) Uplift</span>
+</li>
+</ul>
+</div>
+<button class="mt-12 w-full py-4 bg-primary text-on-primary font-headline font-bold text-sm tracking-tight rounded hover:bg-on-primary-fixed-variant transition-colors flex justify-center items-center space-x-2 group/btn">
+<span>Discuss a Service</span>
+<span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Service 3 -->
+<div class="md:col-span-12 lg:col-span-4 flex flex-col group">
+<div class="bg-surface-container-lowest p-10 h-full flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)] transition-all duration-500 rounded-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 p-6">
+<span class="material-symbols-outlined text-primary text-4xl opacity-30 group-hover:opacity-100 transition-opacity duration-500">troubleshoot</span>
+</div>
+<div class="space-y-6 flex-grow">
+<span class="font-label text-[11px] font-bold uppercase tracking-widest text-outline">Service 03</span>
+<h3 class="font-headline text-3xl font-bold tracking-tight text-on-surface">Strategic Engineering Audits</h3>
+<div class="space-y-4 pt-4 border-t border-surface-container">
+<div class="space-y-1">
+<p class="font-label text-[10px] uppercase font-bold text-primary tracking-widest">The Problem</p>
+<p class="text-on-surface-variant text-sm leading-relaxed">You know things aren't moving fast enough, but you can't pinpoint the structural bottleneck or skill gap.</p>
+</div>
+<div class="space-y-1">
+<p class="font-label text-[10px] uppercase font-bold text-primary tracking-widest">The Solution</p>
+<p class="text-on-surface-variant text-sm leading-relaxed">A 2-week deep-dive into your codebase, CI/CD pipelines, and team structure to provide a non-biased remediation plan.</p>
+</div>
+</div>
+<ul class="space-y-3 pt-6">
+<li class="flex items-start space-x-3 text-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Bottleneck Identification Analysis</span>
+</li>
+<li class="flex items-start space-x-3 text-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Security &amp; Compliance Screening</span>
+</li>
+<li class="flex items-start space-x-3 text-sm text-on-surface font-medium">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Engineering "Health Score" Report</span>
+</li>
+</ul>
+</div>
+<button class="mt-12 w-full py-4 bg-primary text-on-primary font-headline font-bold text-sm tracking-tight rounded hover:bg-on-primary-fixed-variant transition-colors flex justify-center items-center space-x-2 group/btn">
+<span>Book a Consultation</span>
+<span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- The Approach -->
+<section class="py-32 bg-surface">
+<div class="max-w-[1440px] mx-auto px-12 grid grid-cols-12 gap-16 items-center">
+<div class="col-span-12 lg:col-span-5">
+<div class="relative">
+<img alt="Monochrome close-up of high-end architectural model with precise lines" class="w-full h-[600px] object-cover grayscale brightness-90 rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIFFGLMgf_LdTvj9UaL2rhgQP_m2t3BKzy1ZezbVDUuqswoNXEqeSWwBVqnNhZNnV0FqigV00-orh38n8Y8JIadx5WgrsT9aAYiaBiN-6ETY1kla2qo0DIC89OqEhgm_6bQeHvy0dgCZGVpQBJjN1bu9BlyKpHpvlyeSq6pMr9aa6BE_-4yexR-OLjR-rsUX1u5bHSIF13ntiywEdwVYiQ_8B21Oxhm_bez2aEta8DHB_9W5Tc-fdueyADoBRn_l2Wx2t2hsKD9q4"/>
+<div class="absolute -bottom-8 -right-8 bg-primary p-12 text-on-primary shadow-2xl">
+<span class="font-headline text-5xl font-extrabold tracking-tighter">0%</span>
+<p class="font-label text-[11px] uppercase tracking-widest mt-2 font-bold">Generic Consulting</p>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-7 space-y-12">
+<div class="space-y-6">
+<h2 class="font-headline text-5xl font-bold tracking-tight text-on-surface leading-tight">
+                        A Methodology Built on <span class="text-primary italic">Precision.</span>
+</h2>
+<p class="font-body text-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                        I don't just hand over a PDF and walk away. My engagements are designed as high-velocity intervention loops. We identify the highest-leverage architectural shift, implement the leadership ritual to support it, and measure the impact on your delivery speed.
+                    </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="space-y-4">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-[1px] bg-primary"></div>
+<h4 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface">Audit</h4>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Quantitative and qualitative analysis of current systems and human capital.</p>
+</div>
+<div class="space-y-4">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-[1px] bg-primary"></div>
+<h4 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface">Strategy</h4>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Creating a blueprint that balances legacy stability with future innovation speed.</p>
+</div>
+<div class="space-y-4">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-[1px] bg-primary"></div>
+<h4 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface">Execution</h4>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Direct involvement in technical pivots and leadership coaching sessions.</p>
+</div>
+<div class="space-y-4">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-[1px] bg-primary"></div>
+<h4 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface">Scale</h4>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Cementing systems that function independently of external oversight.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-32 bg-on-surface text-white relative overflow-hidden">
+<div class="grid-overlay absolute inset-0 opacity-10"></div>
+<div class="max-w-[1440px] mx-auto px-12 relative z-10 text-center space-y-12">
+<h2 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter leading-none">
+                READY TO BUILD<br/>THE NEXT LEVEL?
+            </h2>
+<div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8">
+<!-- Using Primary on Dark requires high contrast - #0047E0 on near black is ~4.5:1, sufficient for AA buttons -->
+<button class="px-12 py-5 bg-primary text-white font-headline font-bold uppercase tracking-widest text-xs rounded hover:bg-on-primary-fixed-variant transition-all active:scale-95 shadow-lg">
+                    Schedule an Audit
+                </button>
+<button class="px-12 py-5 border border-white/40 text-white font-headline font-bold uppercase tracking-widest text-xs rounded hover:bg-white hover:text-on-surface transition-all active:scale-95">
+                    View Case Studies
+                </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-surface-container-highest bg-surface-container-low">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 py-20 max-w-[1440px] mx-auto">
+<div class="md:col-span-1 space-y-6">
+<div class="font-headline font-bold text-on-surface uppercase tracking-widest">
+                ALEX VANE
+            </div>
+<p class="font-body text-sm tracking-wide text-on-surface-variant leading-relaxed">
+                Engineering excellence is not an accident; it is the result of intentional architecture and disciplined leadership.
+            </p>
+</div>
+<div class="space-y-6">
+<h4 class="font-headline font-bold text-[11px] uppercase tracking-[0.2em] text-on-surface">Navigation</h4>
+<ul class="space-y-4 font-body text-sm">
+<li><a class="text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Services</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Case Studies</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Engineering Blog</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="font-headline font-bold text-[11px] uppercase tracking-[0.2em] text-on-surface">Legal &amp; Strategy</h4>
+<ul class="space-y-4 font-body text-sm">
+<li><a class="text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Privacy Strategy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Contact</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="font-headline font-bold text-[11px] uppercase tracking-[0.2em] text-on-surface">Contact</h4>
+<p class="font-body text-sm text-on-surface-variant tracking-wide">
+                London / San Francisco<br/>
+<span class="text-on-surface font-medium">hello@alexvane.eng</span>
+</p>
+</div>
+</div>
+<div class="max-w-[1440px] mx-auto px-12 pb-12">
+<p class="font-body text-[10px] tracking-[0.1em] text-outline uppercase">
+            © 2024 ALEX VANE. Architectural Leadership &amp; Engineering Excellence.
+        </p>
+</div>
+</footer>
+</body></html>

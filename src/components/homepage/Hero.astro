@@ -5,114 +5,387 @@ interface Props {
   description: string;
   cta1: { text: string; href: string };
   cta2: { text: string; href: string };
+  lang?: 'en' | 'fr';
 }
 
-const { headline, subheading, description, cta1, cta2 } = Astro.props;
+const { headline, subheading, description, cta1, cta2, lang = 'en' } = Astro.props;
+const scrollLabel = lang === 'fr' ? 'Défiler pour explorer' : 'Scroll to Explore';
+
+// Parse headline for text-mask effect (last word)
+const headlineParts = headline.split(' ');
+const lastWord = headlineParts.pop() || '';
+const mainHeadline = headlineParts.join(' ');
 ---
 
-<section class="hero animate-on-scroll">
-  <div class="hero-container">
-    <h1 class="hero-headline">{headline}</h1>
-    <p class="hero-subheading">{subheading}</p>
-    <p class="hero-description">{description}</p>
-    
-    <div class="hero-ctas">
-      <a href={cta1.href} class="cta cta-primary">{cta1.text}</a>
-      <a href={cta2.href} class="cta cta-secondary">{cta2.text}</a>
+<section class="hero-monolith">
+  <!-- Background Layers -->
+  <div class="hero-background">
+    <div class="architectural-grid"></div>
+    <div class="bg-mesh"></div>
+
+    <!-- Animated Geometric SVG -->
+    <svg class="geometric-animation" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1000 1000">
+      <path class="animate-dash" d="M -100,500 Q 250,200 500,500 T 1100,500" fill="none" stroke="#2563EB" stroke-dasharray="100" stroke-width="0.8"></path>
+      <path class="animate-dash delay-1" d="M -100,600 Q 250,300 500,600 T 1100,600" fill="none" stroke="#2563EB" stroke-dasharray="150" stroke-width="0.8"></path>
+      <circle class="animate-pulse-slow" cx="80%" cy="30%" r="150" fill="none" stroke="#2563EB" stroke-opacity="0.3" stroke-width="1.5"></circle>
+    </svg>
+
+    <!-- Gradient Overlay (Vignette) -->
+    <div class="gradient-overlay"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">{subheading}</span>
+      <span class="eyebrow-line"></span>
+    </div>
+
+    <h1 class="hero-headline-massive">
+      {mainHeadline}<br/>
+      <span class="text-mask">{lastWord}</span>
+    </h1>
+
+    <p class="hero-description-large" set:html={description}></p>
+
+    <div class="hero-ctas-monolith">
+      <a href={cta1.href} class="cta-primary-electric">
+        {cta1.text}
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </a>
+      <a href={cta2.href} class="cta-secondary-glass">
+        {cta2.text}
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator">
+    <span class="scroll-label">{scrollLabel}</span>
+    <div class="scroll-line">
+      <div class="scroll-line-inner"></div>
     </div>
   </div>
 </section>
 
 <style lang="scss">
   @use "@styles/variables" as *;
-  
-  .hero {
-    min-height: 85vh;
+
+  .hero-monolith {
+    position: relative;
+    min-height: 100vh;
     display: flex;
     align-items: center;
-    padding: $space-12 $margin-page;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #0a0a0a;
   }
-  
-  .hero-container {
+
+  // Background Layers
+  .hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .architectural-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.3;
+  }
+
+  .bg-mesh {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 50%, rgba($color-primary, 0.2) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba($color-primary-container, 0.15) 0%, transparent 40%);
+  }
+
+  .geometric-animation {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.4;
+  }
+
+  .gradient-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(10, 10, 10, 0.7) 0%, transparent 50%, rgba(10, 10, 10, 1) 100%);
+    z-index: 10;
+  }
+
+  // Content
+  .hero-content {
+    position: relative;
+    z-index: 20;
+    text-align: center;
     max-width: $max-width-content;
-    margin: 0 auto;
+    padding: 0 $space-6;
   }
-  
-  .hero-headline {
-    font-family: $font-display;
-    font-size: clamp($text-5xl, 7vw, $text-7xl);
-    font-weight: 700;
-    line-height: 1.1;
-    color: $color-text-primary;
-    margin-bottom: $space-6;
-  }
-  
-  .hero-subheading {
-    font-size: clamp($text-xl, 2.5vw, $text-2xl);
-    color: $color-text-secondary;
-    margin-bottom: $space-4;
-    max-width: 42ch;
-  }
-  
-  .hero-description {
-    font-size: $text-lg;
-    color: $color-text-secondary;
-    line-height: 1.7;
-    max-width: 55ch;
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-4;
     margin-bottom: $space-8;
   }
-  
-  .hero-ctas {
-    display: flex;
-    gap: $space-4;
-    flex-wrap: wrap;
+
+  .eyebrow-line {
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background-color: $color-primary;
   }
-  
-  .cta {
-    display: inline-block;
-    padding: $space-3 $space-6;
-    font-size: $text-base;
-    font-weight: 600;
-    text-decoration: none;
-    border-radius: 6px;
-    transition: all $duration-base $ease-smooth;
+
+  .eyebrow-text {
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    color: $color-primary-on-dark;
   }
-  
-  .cta-primary {
-    background-color: $color-accent;
+
+  .hero-headline-massive {
+    font-family: $font-headline;
+    font-size: clamp($text-5xl, 10vw, $text-8xl);
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: $letter-spacing-tight;
+    text-transform: uppercase;
     color: white;
-    
-    &:hover {
-      background-color: $color-accent-light;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba($color-accent, 0.3);
+    margin-bottom: $space-10;
+  }
+
+  .text-mask {
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.4);
+    color: transparent;
+  }
+
+  .hero-description-large {
+    font-size: clamp($text-xl, 2.5vw, $text-3xl);
+    font-weight: 300;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 48rem;
+    margin: 0 auto $space-12;
+
+    :global(strong) {
+      color: $color-primary-on-dark;
+      font-weight: 700;
     }
   }
-  
-  .cta-secondary {
-    background-color: transparent;
-    color: $color-text-primary;
-    border: 2px solid $color-surface;
-    
-    &:hover {
-      border-color: $color-accent;
-      color: $color-accent;
-      transform: translateY(-2px);
+
+  .hero-ctas-monolith {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+    align-items: center;
+
+    @media (min-width: $bp-tablet) {
+      flex-direction: row;
+      justify-content: center;
     }
   }
-  
+
+  .cta-primary-electric {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-5 $space-10;
+    background-color: $color-primary;
+    color: $color-on-primary;
+    font-family: $font-headline;
+    font-size: $text-sm;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: $letter-spacing-widest;
+    border-radius: 0;
+    box-shadow: 0 20px 40px rgba($color-primary, 0.4);
+    transition: transform $duration-base $ease-smooth, box-shadow $duration-base;
+
+    &:hover {
+      transform: scale(1.05);
+      box-shadow: 0 24px 48px rgba($color-primary, 0.5);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  .cta-secondary-glass {
+    display: inline-block;
+    padding: $space-5 $space-10;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    color: white;
+    font-family: $font-headline;
+    font-size: $text-sm;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: $letter-spacing-widest;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0;
+    transition: background-color $duration-base $ease-smooth;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  // Scroll Indicator
+  .scroll-indicator {
+    position: absolute;
+    bottom: $space-12;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-4;
+    z-index: 20;
+    cursor: pointer;
+
+    &:hover .scroll-label {
+      color: $color-primary;
+    }
+  }
+
+  .scroll-label {
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-wider;
+    color: rgba(255, 255, 255, 0.4);
+    transition: color $duration-fast;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 4rem;
+    background-color: rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-line-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background-color: $color-primary;
+    animation: scroll-pulse 2s ease-in-out infinite;
+  }
+
+  // CTA arrow slides right on hover
+  .cta-primary-electric {
+    .material-symbols-outlined {
+      transition: transform $duration-base cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    &:hover .material-symbols-outlined {
+      transform: translateX(6px);
+    }
+  }
+
+  // ── Hero entrance animations (above fold — CSS keyframes, not IntersectionObserver) ──
+  @keyframes hero-enter {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    animation: hero-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+  }
+
+  .hero-headline-massive {
+    animation: hero-enter 1s cubic-bezier(0.16, 1, 0.3, 1) 350ms both;
+  }
+
+  .hero-description-large {
+    animation: hero-enter 0.85s cubic-bezier(0.16, 1, 0.3, 1) 650ms both;
+  }
+
+  .hero-ctas-monolith {
+    animation: hero-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 900ms both;
+  }
+
+  .scroll-indicator {
+    animation: hero-enter 0.6s ease-out 1350ms both;
+  }
+
+  // Animations
+  @keyframes dash {
+    0% { stroke-dashoffset: 1000; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+  }
+
+  @keyframes scroll-pulse {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(100%); }
+  }
+
+  .animate-dash {
+    stroke-dasharray: 100;
+    animation: dash 15s linear infinite;
+  }
+
+  .delay-1 {
+    animation-delay: -2s;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  // Mobile Responsive
   @media (max-width: $bp-tablet) {
-    .hero {
-      min-height: 70vh;
-      padding: $space-8 $space-4;
+    .hero-monolith {
+      min-height: 90vh;
     }
-    
-    .hero-ctas {
-      flex-direction: column;
+
+    .hero-content {
+      padding: 0 $space-4;
     }
-    
-    .cta {
-      text-align: center;
+
+    .hero-headline-massive {
+      font-size: clamp($text-4xl, 12vw, $text-5xl);
+    }
+
+    .hero-description-large {
+      font-size: clamp($text-base, 4vw, $text-xl);
+    }
+
+    .hero-ctas-monolith {
+      width: 100%;
+
+      a {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+    }
+
+    .scroll-indicator {
+      bottom: $space-6;
     }
   }
 </style>

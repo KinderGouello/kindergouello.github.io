@@ -1,0 +1,436 @@
+---
+interface Props {
+  sectionTitle: string;
+  introduction: string;
+  timeline: Array<{
+    id: string;
+    company: string;
+    role: string;
+    engagementType?: string;
+    dateRange: { start: string; end: string | "present" };
+    location?: string;
+    context: string;
+    scope: string;
+    responsibilities: string[];
+    achievements: string[];
+    technologies?: string[];
+    practices?: string[];
+    featured: boolean;
+    visibility: "flagship" | "standard" | "compressed";
+  }>;
+}
+
+const { sectionTitle, introduction, timeline } = Astro.props;
+
+// Format date range
+function formatDateRange(start: string, end: string | "present"): string {
+  const startYear = start.split("-")[0];
+  const endYear = end === "present" ? "Present" : end.split("-")[0];
+  return `${startYear} - ${endYear}`;
+}
+---
+
+<section class="experience-timeline animate-on-scroll" id="experience">
+  <div class="timeline-container">
+    <h2 class="section-title">{sectionTitle}</h2>
+    <p class="section-introduction">{introduction}</p>
+    <div class="timeline stagger-parent">
+      {timeline.map((role) => (
+        <div class={`timeline-item stagger-item visibility-${role.visibility}`} data-visibility={role.visibility}>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            {role.visibility === "flagship" && (
+              <div class="role-card role-flagship">
+                <div class="role-header">
+                  <div>
+                    <h3 class="role-company">{role.company}</h3>
+                    <p class="role-title">
+                      {role.role}
+                      {role.engagementType && <span class="engagement-type"> {role.engagementType}</span>}
+                    </p>
+                  </div>
+                  <div class="role-meta">
+                    <span class="role-date">{formatDateRange(role.dateRange.start, role.dateRange.end)}</span>
+                    {role.location && <span class="role-location">{role.location}</span>}
+                  </div>
+                </div>
+                <p class="role-context">{role.context}</p>
+                <p class="role-scope"><strong>Scope:</strong> {role.scope}</p>
+                <div class="role-responsibilities">
+                  <strong>Key Responsibilities:</strong>
+                  <ul>
+                    {role.responsibilities.map((resp) => <li>{resp}</li>)}
+                  </ul>
+                </div>
+                <div class="role-achievements">
+                  <strong>Key Achievements:</strong>
+                  <ul>
+                    {role.achievements.map((achievement) => <li>{achievement}</li>)}
+                  </ul>
+                </div>
+                {role.technologies && role.technologies.length > 0 && (
+                  <div class="role-tags">
+                    <strong>Technologies:</strong>
+                    <div class="tags-list">
+                      {role.technologies.map((tech) => <span class="tag">{tech}</span>)}
+                    </div>
+                  </div>
+                )}
+                {role.practices && role.practices.length > 0 && (
+                  <div class="role-tags">
+                    <strong>Practices:</strong>
+                    <div class="tags-list">
+                      {role.practices.map((practice) => <span class="tag">{practice}</span>)}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {role.visibility === "standard" && (
+              <div class="role-card role-standard">
+                <div class="role-header">
+                  <div>
+                    <h3 class="role-company">{role.company}</h3>
+                    <p class="role-title">{role.role}</p>
+                  </div>
+                  <span class="role-date">{formatDateRange(role.dateRange.start, role.dateRange.end)}</span>
+                </div>
+                <p class="role-context">{role.context}</p>
+                {role.scope && <p class="role-scope"><strong>Scope:</strong> {role.scope}</p>}
+                <div class="role-achievements">
+                  <strong>Key Achievements:</strong>
+                  <ul>
+                    {role.achievements.map((achievement) => <li>{achievement}</li>)}
+                  </ul>
+                </div>
+                {role.technologies && role.technologies.length > 0 && (
+                  <div class="role-tags">
+                    <div class="tags-list">
+                      {role.technologies.map((tech) => <span class="tag">{tech}</span>)}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {role.visibility === "compressed" && (
+              <div class="role-card role-compressed">
+                <div class="role-header">
+                  <h3 class="role-company">{role.company}</h3>
+                  <span class="role-date">{formatDateRange(role.dateRange.start, role.dateRange.end)}</span>
+                </div>
+                <p class="role-context">{role.context}</p>
+                {role.scope && <p class="role-scope">{role.scope}</p>}
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use "@styles/variables" as *;
+
+  .experience-timeline {
+    padding: $space-20 $margin-page;
+    background-color: $color-surface;
+  }
+
+  .timeline-container {
+    max-width: $max-width-wide;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: $font-headline;
+    font-size: clamp($text-4xl, 6vw, $text-5xl);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: $letter-spacing-tight;
+    margin-bottom: $space-6;
+    color: $color-text-primary;
+  }
+
+  .section-introduction {
+    font-size: $text-lg;
+    line-height: 1.6;
+    color: $color-text-secondary;
+    margin-bottom: $space-12;
+    max-width: 40rem;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 3rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 1rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, $color-primary, rgba($color-primary, 0.2));
+    }
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: $space-8;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2rem;
+    top: 0.5rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: $color-primary;
+    border: 3px solid $color-surface;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.2);
+    z-index: 1;
+  }
+
+  .timeline-content {
+    margin-left: 0;
+  }
+
+  .role-card {
+    padding: $space-8;
+    background-color: $color-surface-container-lowest;
+    border-radius: 0;
+    transition: all $duration-base $ease-smooth;
+
+    &:hover {
+      background-color: #ffffff;
+      transform: translateX(4px);
+      box-shadow: $shadow-ambient;
+    }
+  }
+
+  .role-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $space-4;
+    gap: $space-4;
+  }
+
+  .role-company {
+    font-family: $font-headline;
+    font-size: $text-2xl;
+    font-weight: 700;
+    line-height: 1.2;
+    color: $color-text-primary;
+    margin-bottom: $space-1;
+  }
+
+  .role-title {
+    font-size: $text-lg;
+    line-height: 1.5;
+    color: $color-text-secondary;
+    margin: 0;
+  }
+
+  .engagement-type {
+    font-size: $text-base;
+    color: $color-text-tertiary;
+    font-style: italic;
+  }
+
+  .role-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+
+  .role-date {
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 700;
+    color: $color-primary;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-widest;
+  }
+
+  .role-location {
+    font-size: $text-sm;
+    color: $color-text-tertiary;
+    margin-top: $space-1;
+  }
+
+  .role-context {
+    color: $color-text-secondary;
+    line-height: 1.7;
+    margin-bottom: $space-4;
+  }
+
+  .role-scope {
+    color: $color-text-secondary;
+    line-height: 1.7;
+    margin-bottom: $space-4;
+    font-style: italic;
+
+    strong {
+      color: $color-text-primary;
+      font-weight: 600;
+      font-style: normal;
+    }
+  }
+
+  .role-responsibilities,
+  .role-achievements {
+    margin-bottom: $space-4;
+
+    strong {
+      display: block;
+      color: $color-text-primary;
+      font-weight: 600;
+      margin-bottom: $space-2;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        color: $color-text-secondary;
+        line-height: 1.7;
+        padding-left: 1.5rem;
+        position: relative;
+        margin-bottom: $space-2;
+
+        &::before {
+          content: "→";
+          position: absolute;
+          left: 0;
+          color: $color-primary;
+          font-weight: bold;
+        }
+      }
+    }
+  }
+
+  .role-tags {
+    margin-top: $space-4;
+
+    strong {
+      display: block;
+      font-family: $font-label;
+      color: $color-text-primary;
+      font-weight: 700;
+      font-size: $text-xs;
+      text-transform: uppercase;
+      letter-spacing: $letter-spacing-wide;
+      margin-bottom: $space-2;
+    }
+  }
+
+  .tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: $space-2 $space-3;
+    background-color: rgba($color-primary, 0.1);
+    color: $color-primary;
+    border-radius: 0;
+    font-family: $font-label;
+    font-size: $text-xs;
+    font-weight: 600;
+    letter-spacing: $letter-spacing-wide;
+  }
+
+  // Compressed role styling
+  .role-compressed {
+    padding: $space-4;
+
+    .role-company {
+      font-size: $text-xl;
+      margin-bottom: $space-2;
+    }
+
+    .role-header {
+      margin-bottom: $space-2;
+    }
+
+    .role-context,
+    .role-scope {
+      font-size: $text-sm;
+      margin-bottom: $space-2;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  // Standard role styling adjustments
+  .role-standard {
+    .role-company {
+      font-size: $text-xl;
+    }
+  }
+
+  @media (max-width: $bp-tablet) {
+    .experience-timeline {
+      padding: $space-12 $space-4;
+    }
+
+    .section-title {
+      font-size: $text-4xl;
+      margin-bottom: $space-4;
+    }
+
+    .section-introduction {
+      font-size: $text-lg;
+      margin-bottom: $space-8;
+    }
+
+    .timeline {
+      padding-left: 0;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    .timeline-dot {
+      display: none;
+    }
+
+    .timeline-item {
+      margin-bottom: $space-6;
+    }
+
+    .role-header {
+      flex-direction: column;
+      gap: $space-2;
+    }
+
+    .role-meta {
+      align-items: flex-start;
+    }
+
+    .role-company {
+      font-size: $text-xl;
+    }
+
+    .role-title {
+      font-size: $text-base;
+    }
+  }
+</style>
